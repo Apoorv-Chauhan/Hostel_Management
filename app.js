@@ -35,7 +35,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
-app.use("/api/user", userRoutes);
+
 
 
 // Start server
