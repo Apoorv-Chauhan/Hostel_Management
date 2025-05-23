@@ -1,5 +1,5 @@
 import express from "express";
-import signup from "../controllers/userController/Signup.js";
+import createemployee from "../controllers/userController/employee/createemployee.js";
 import login from "../controllers/userController/Login.js";
 import verifyEmail from "../controllers/userController/VerifyEmail.js";
 import {
@@ -12,7 +12,7 @@ import { refreshAccessToken } from "../controllers/userController/refereshAccess
 const router = express.Router();
 
 // Define routes
-router.post("/signup", signup);
+router.post("/createemployee", createemployee);
 router.post("/login", login);
 router.post("/logout", logout);
 router.get("/verify-email", verifyEmail);
