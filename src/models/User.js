@@ -1,31 +1,21 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema(
-  {
-    username: { type: String, required: true, unique: true, trim: true },
-    phoneNumber: { type: String, default: null },
-    email: { type: String, default: null, lowercase: true, trim: true },
-    password: { type: String, required: true },
-    role: { type: String },
-    createdAt: { type: Date, default: Date.now },
-    userID: { type: Number, unique: true }, // This automatically creates the index
-    uuid: { type: String, unique: true },
-    firstName: { type: String, default: null },
-    lastName: { type: String, default: null },
-    userImage: {
-      type: String,
-      default: "https://cdn-icons-png.flaticon.com/512/6522/6522516.png",
-    },
-    verified: { type: Boolean, default: false },
-    resetPasswordToken: String,
-    resetPasswordExpiry: Date,
-    refreshToken: { type: String},
+const userschema = new mongoose.Schema({
+  DateOfJoining: { type: Date, default: Date.now },
+  RoomNo: { type: String },
+  BillNo: { type: String },
+  Name: { type: String },
+  Dob: { type: Date },
+  MobileNo: { type: String },
+  Whatsapp: { type: String },
+  Email: { type: String },
+  PermanentAddress: { type: String },
+  AddharNumber: { type: String },
+   FoodType: { type: String },
+  Parking: { type: Boolean },
+  vechileNo: { type: String,default:null },
+ 
+});
 
-  },
-  { timestamps: true }
-);
-
-const User = mongoose.model("User", userSchema);
-
-
+const User = mongoose.models.User || mongoose.model("User", userschema);
 export default User;
