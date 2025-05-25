@@ -1,7 +1,12 @@
 import express from "express";
-import signup from "../controllers/userController/Signup.js";
+import SignUp from "../controllers/userController/Signup.js";
+import register from "../controllers/Register/RegisterForm.js";
+import getalluser from "../controllers/Register/GetAllUser.js";
 import login from "../controllers/userController/Login.js";
+import updateuser from "../controllers/Register/UpdateUser.js";
+import deleteuser from "../controllers/Register/DeleteUser.js";
 import verifyEmail from "../controllers/userController/VerifyEmail.js";
+
 import {
   forgotPassword,
   resetPassword,
@@ -12,7 +17,12 @@ import { refreshAccessToken } from "../controllers/userController/refereshAccess
 const router = express.Router();
 
 // Define routes
-router.post("/signup", signup);
+
+router.post("/register",register);
+router.get("/getalluser",getalluser);
+router.put("/update/:id",updateuser);
+router.delete("/delete/:id",deleteuser);
+router.post("/signup", SignUp );
 router.post("/login", login);
 router.post("/logout", logout);
 router.get("/verify-email", verifyEmail);
