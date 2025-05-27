@@ -7,13 +7,22 @@ const signup = async (req, res) => {
 
     const { staffName, role, shift, username, phoneNo, password } = req.body;
 
-    if (![staffName, role, shift, username, phoneNo, password].every(field => field && field.trim && field.trim() !== "")) {
-      return res.status(400).json({ success: false, message: "All fields are required and must not be empty." });
+    if (
+      ![staffName, role, shift, username, phoneNo, password].every(
+        (field) => field && field.trim && field.trim() !== ""
+      )
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required and must not be empty.",
+      });
     }
 
     const existingUser = await User.findOne({ username });
     if (existingUser) {
-      return res.status(400).json({ success: false, message: "Username is already taken." });
+      return res
+        .status(400)
+        .json({ success: false, message: "Username is already taken." });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -29,11 +38,14 @@ const signup = async (req, res) => {
 
     await newUser.save();
 
-    res.status(201).json({ success: true, message: "User registered successfully." });
+    res
+      .status(201)
+      .json({ success: true, message: "User registered successfully." });
   } catch (error) {
     console.error("Signup error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
+
 
 export default signup;
