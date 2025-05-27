@@ -11,7 +11,8 @@ EventEmitter.defaultMaxListeners = 20; // or higher if needed
 
 import userRoutes from "./src/routes/userRoutes.js";
 
-import { certificateRoutes } from "./src/routes/certificateRoute.js";
+import { certificateRoutes } from "./src/routes/certificateRoutes.js";
+import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 
 const port = process.env.PORT || 5000;
 
@@ -40,6 +41,9 @@ app.use("/api/users/v1", userRoutes);
 
 //certificate
 app.use("/api/v1/certificate", certificateRoutes);
+
+//complaint
+app.use("/api/v1/complaint", complaintRoutes);
 
 // Start server
 async function startServer() {

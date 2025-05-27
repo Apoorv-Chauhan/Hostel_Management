@@ -10,7 +10,7 @@ const router = express.Router();
 
 router.post("/add", addCertificate);
 router.get("/", getAllCertificates);
-router.patch("/:id", updateCertificate);
+router.put("/:id", updateCertificate);
 router.delete("/:id", deleteCertificate);
 
 export { router as certificateRoutes };
