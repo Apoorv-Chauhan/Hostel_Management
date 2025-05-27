@@ -13,6 +13,30 @@ const updateEmployee = async (req, res) => {
       });
     }
 
+    const existingEmployee = await User.findById(id);
+
+    if (!existingEmployee) {
+      return res.status(404).json({
+        success: false,
+        message: "Employee not found.",
+      });
+    }
+
+    const isSameData =
+      existingEmployee.staffName === staffName &&
+      existingEmployee.role === role &&
+      existingEmployee.shift === shift &&
+      existingEmployee.username === username &&
+      existingEmployee.phoneNo === phoneNo &&
+      (!password || await bcrypt.compare(password, existingEmployee.password));
+
+    if (isSameData) {
+      return res.status(400).json({
+        success: false,
+        message: "No changes detected. Please modify some data to update.",
+      });
+    }
+
     const updateData = {
       staffName,
       role,
@@ -30,13 +54,6 @@ const updateEmployee = async (req, res) => {
       new: true,
       runValidators: true,
     });
-
-    if (!updatedEmployee) {
-      return res.status(404).json({
-        success: false,
-        message: "Employee not found.",
-      });
-    }
 
     res.status(200).json({
       success: true,
