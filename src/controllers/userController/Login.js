@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+
 import User from "../../models/User.js";
 
 const login = async (req, res) => {
@@ -18,7 +19,7 @@ const login = async (req, res) => {
     if (!isMatch) {
       return res.status(401).json({ success: false, message: "Invalid username or password." });
     }
-
+    g
     res.status(200).json({ success: true, message: "Login successful", user: { userName: user.username, role: user.role } });
   } catch (error) {
     console.error("Login error:", error);
