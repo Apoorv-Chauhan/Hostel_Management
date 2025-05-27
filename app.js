@@ -11,7 +11,8 @@ EventEmitter.defaultMaxListeners = 20;
 
 
 
-import { certificateRoutes } from "./src/routes/certificateRoute.js";
+import { certificateRoutes } from "./src/routes/certificateRoutes.js";
+import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 
 import userRoutes from "./src/routes/userRoutes.js"; 
 
@@ -60,6 +61,9 @@ app.use("/api/rooms/v1", roomRoutes);
 
 //certificate
 app.use("/api/v1/certificate", certificateRoutes);
+
+//complaint
+app.use("/api/v1/complaint", complaintRoutes);
 
 // Start server
 async function startServer() {
