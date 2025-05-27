@@ -14,12 +14,14 @@ EventEmitter.defaultMaxListeners = 20;
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 
-import userRoutes from "./src/routes/userRoutes.js"; 
+
+import userRoutes from "./src/routes/userRoutes.js";
+import roomRouter  from "./src/routes/roomRoutes.js";
 
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
 
-import roomRoutes from "./src/routes/roomRoutes.js";
+
 
 
 
@@ -50,10 +52,12 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
+app.use("/api/rooms/v1", roomRouter);
 
 app.use("/api/register/v1",registerroute)
 app.use("/api/kitchen/v1", foodMenuRouter);
 app.use("/api/rooms/v1", roomRoutes);
+
 
 
 
