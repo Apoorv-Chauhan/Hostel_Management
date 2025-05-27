@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+
 import User from "../../models/User.js";
 import generateToken from "../../utils/generateToken.js";
 
@@ -27,6 +28,7 @@ const login = async (req, res) => {
         .json({ success: false, message: "Invalid username or password." });
     }
 
+
     generateToken(res, user._id);
 
     res.status(200).json({
@@ -34,10 +36,14 @@ const login = async (req, res) => {
       message: "Login successful",
       user: { userName: user.username, role: user.role },
     });
+
+  
   } catch (error) {
     console.error("Login error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
 
+
 export default login;
+

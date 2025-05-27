@@ -7,16 +7,28 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 dotenv.config();
 import { EventEmitter } from "events";
-EventEmitter.defaultMaxListeners = 20; // or higher if needed
+EventEmitter.defaultMaxListeners = 20; 
 
-import userRoutes from "./src/routes/userRoutes.js";
+
 
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 
+import userRoutes from "./src/routes/userRoutes.js"; 
+
+import registerroute from "./src/routes/RegisterRoute.js";
+import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
+
+import roomRoutes from "./src/routes/roomRoutes.js";
+
+
+
 const port = process.env.PORT || 5000;
 
 const app = express();
+
+
+
 
 app.use(helmet());
 
@@ -38,6 +50,14 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
+
+app.use("/api/register/v1",registerroute)
+app.use("/api/kitchen/v1", foodMenuRouter);
+app.use("/api/rooms/v1", roomRoutes);
+
+
+
+
 
 //certificate
 app.use("/api/v1/certificate", certificateRoutes);
