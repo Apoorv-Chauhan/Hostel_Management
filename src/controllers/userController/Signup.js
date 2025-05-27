@@ -47,10 +47,5 @@ const signup = async (req, res) => {
   }
 };
 
-//initializeCounter();
-{
-  /* <p style="margin: 0 0 15px;">If the button above doesn't work, copy and paste the link below into your browser:</p>
-<p style="word-break: break-word; color: #0073e6;">${verificationLink}</p> */
-}
 
 export default signup;

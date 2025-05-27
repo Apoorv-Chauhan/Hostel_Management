@@ -1,5 +1,6 @@
 import Register from "../../models/Register.js";
 const getalluser=async(req,res)=>{
+   console.log(req.user);
     try{
         const user=await Register.find();
         if(user.length==0){

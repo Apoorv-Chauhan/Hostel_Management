@@ -28,7 +28,7 @@ const register=async(req,res)=>{
         
         if(exisitinguser){
             const errorfield=exisitinguser.MobileNo==MobileNo ? "PhoneNumber":
-            exisitinguser.AddharNumber==AddharNumber;
+            exisitinguser.AddharNumber==AddharNumber ? "AadharNumber" : "UnknownField";
             return res
             .status(400)
             .json({success:false,message:`${errorfield} is already registered.`});
