@@ -6,12 +6,18 @@ import { connectDb } from "./src/config/dbConfig.js";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 dotenv.config();
+import { EventEmitter } from "events";
+EventEmitter.defaultMaxListeners = 20; // or higher if needed
 
 import userRoutes from "./src/routes/userRoutes.js"; 
+import roomRoutes from "./src/routes/roomRoutes.js";
 
 const port = process.env.PORT || 5000;
 
 const app = express();
+
+
+
 
 app.use(helmet());
 
@@ -28,10 +34,18 @@ const limiter = rateLimit({
   message: "Too many requests from this IP, please try again after an hour"
 })
 app.use("/api/users/v1/login", limiter);
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
+app.use("/api/rooms/v1", roomRoutes);
+
+
+
+
+
+
 
 
 // Start server
