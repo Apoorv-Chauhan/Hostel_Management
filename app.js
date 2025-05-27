@@ -9,38 +9,57 @@ dotenv.config();
 import { EventEmitter } from "events";
 EventEmitter.defaultMaxListeners = 20; 
 
+
+
+import { certificateRoutes } from "./src/routes/certificateRoute.js";
+
 import userRoutes from "./src/routes/userRoutes.js"; 
+
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
+
+import roomRoutes from "./src/routes/roomRoutes.js";
+
+
 
 const port = process.env.PORT || 5000;
 
 const app = express();
 
+
+
+
 app.use(helmet());
 
 app.use(
   cors({
-    origin: ['http://localhost:5173'],
-    credentials:true,
+    origin: ["http://localhost:5173"],
+    credentials: true,
   })
 );
 
 const limiter = rateLimit({
-  max:100,
+  max: 100,
   windowMs: 60 * 60 * 1000,
-  message: "Too many requests from this IP, please try again after an hour"
-})
+  message: "Too many requests from this IP, please try again after an hour",
+});
 app.use("/api/users/v1/login", limiter);
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
+
 app.use("/api/register/v1",registerroute)
 app.use("/api/kitchen/v1", foodMenuRouter);
+app.use("/api/rooms/v1", roomRoutes);
 
 
+
+
+
+//certificate
+app.use("/api/v1/certificate", certificateRoutes);
 
 // Start server
 async function startServer() {
