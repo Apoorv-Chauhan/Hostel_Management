@@ -1,27 +1,31 @@
-import Expense from "../../models/expenses.js";
+import Expense from "../../models/expense.js";
 
 const addItem = async (req, res) => {
   try {
-    const { date, itemName, quantity, pricePerUnit, used } = req.body;
+    const { itemName, quantity, pricePerUnit } = req.body;
 
-    if (!itemName || !quantity || !pricePerUnit || !date) {
-      return res.status(400).json({ message: "All required fields must be filled." });
+    if (![itemName, quantity, pricePerUnit].every(field => field !== undefined && field !== null && field !== "")) {
+      return res.status(400).json({ success: false, message: "All fields are required and must not be empty." });
     }
 
-    const expense = new Expense({
-      date,
+    const quantityNum = Number(quantity);
+    const pricePerUnitNum = Number(pricePerUnit);
+
+    if (isNaN(quantityNum) || isNaN(pricePerUnitNum)) {
+      return res.status(400).json({ success: false, message: "Quantity and price per unit must be valid numbers." });
+    }
+
+    const newItem = new Expense({
       itemName,
-      quantity,
-      pricePerUnit,
-      used
+      quantity: quantityNum,
+      pricePerUnit: pricePerUnitNum,
     });
 
-    await expense.save();
+    await newItem.save();
 
-    res.status(201).json({ message: "Expense item added successfully", data: expense });
+    res.status(201).json({ success: true, message: "Expense item added successfully.", item: newItem });
   } catch (error) {
-    console.error("Error adding expense:", error);
-    res.status(500).json({ message: "Server error while adding expense" });
+    res.status(500).json({ success: false, message: "Server error." });
   }
 };
 

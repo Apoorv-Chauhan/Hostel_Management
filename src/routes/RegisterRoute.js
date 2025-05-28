@@ -1,5 +1,5 @@
 import express from "express";
-import createemployee from "../controllers/userController/employee/createemployee.js";
+import createemployee from "../controllers/employee/createemployee.js";
 import register from "../controllers/Register/RegisterForm.js";
 import getalluser from "../controllers/Register/GetAllUser.js";
 import updateuser from "../controllers/Register/UpdateUser.js";

@@ -2,10 +2,6 @@ import mongoose from "mongoose";
 
 const expenseSchema = new mongoose.Schema(
   {
-    date: {
-      type: Date,
-      default: Date.now,
-    },
     itemName: {
       type: String,
       required: true,
@@ -22,21 +18,12 @@ const expenseSchema = new mongoose.Schema(
     price: {
       type: Number,
     },
-    used: {
-      type: Number,
-      default: 0,
-    },
-    balance: {
-      type: Number,
-    },
   },
   { timestamps: true }
 );
 
-// Auto-calculate price and balance
 expenseSchema.pre("save", function (next) {
   this.price = this.quantity * this.pricePerUnit;
-  this.balance = this.quantity - (this.used || 0);
   next();
 });
 
