@@ -1,12 +1,12 @@
 import bcrypt from "bcryptjs";
-import User from "../../../models/User.js";
+import User from "../../models/User.js";
 
 const updateEmployee = async (req, res) => {
   try {
     const id = req.params.id.trim();
-    const { staffName, role, shift, username, phoneNo, password } = req.body;
+    const { staffName, role, shift, username, phoneNo, password, branchName } = req.body;
 
-    if (![staffName, role, shift, username, phoneNo].every(field => field && field.trim && field.trim() !== "")) {
+    if (![staffName, role, shift, username, phoneNo, branchName].every(field => typeof field === "string" && field.trim() !== "")) {
       return res.status(400).json({
         success: false,
         message: "All fields except password are required and must not be empty."
@@ -28,6 +28,7 @@ const updateEmployee = async (req, res) => {
       existingEmployee.shift === shift &&
       existingEmployee.username === username &&
       existingEmployee.phoneNo === phoneNo &&
+      existingEmployee.branchName === branchName &&
       (!password || await bcrypt.compare(password, existingEmployee.password));
 
     if (isSameData) {
@@ -43,6 +44,7 @@ const updateEmployee = async (req, res) => {
       shift,
       username,
       phoneNo,
+      branchName,
     };
 
     if (password && password.trim() !== "") {
@@ -63,15 +65,14 @@ const updateEmployee = async (req, res) => {
         role: updatedEmployee.role,
         shift: updatedEmployee.shift,
         username: updatedEmployee.username,
-        phoneNo: updatedEmployee.phoneNo
+        phoneNo: updatedEmployee.phoneNo,
+        branchName: updatedEmployee.branchName,
       }
     });
   } catch (error) {
-    console.error("Update employee error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
 
 export default updateEmployee;
-
 
