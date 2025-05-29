@@ -2,6 +2,9 @@ import Room from "../../models/room.js";
 
 const createRoom = async (req, res) => {
   try {
+    if (req.user.role !== "Admin"){
+      return res.status(403).json({success: false, message: "Access Denied: Admins Only." });
+    }
     const {
       Floor,
       RoomType,

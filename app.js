@@ -14,6 +14,7 @@ EventEmitter.defaultMaxListeners = 20;
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
+import employeeRoutes  from "./src/routes/employeeRoutes.js";
 import roomRouter  from "./src/routes/roomRoutes.js";
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
@@ -56,30 +57,18 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
 app.use("/api/inventory/v1", inventoryRoutes);
 app.use("/api/expenses/v1", expensesRoutes);  
-
-app.use("/api/employee/v1",employeeRouter );
-
 app.use("/api/employee/v1", employeeRouter);
-app.use("/api/users/v1", userRoutes);
 app.use("/api/rooms/v1", roomRouter);
 app.use("/api/register/v1",registerroute)
 app.use("/api/kitchen/v1", foodMenuRouter);
-
 app.use("/api/rooms/v1", roomRouter);
 app.use("/api/birthday/v1", RemainderRouter);
 app.use("/api/payement/v1",RoomRouter);
 app.use("/api/electricity/v1", electricityBillRouter);
-
-
-
-
-
-//certificate
 app.use("/api/v1/certificate", certificateRoutes);
-
-//complaint
-
 app.use("/api/v1/complaint", complaintRoutes);
+
+
 async function startServer() {
   try {
     await connectDb();
