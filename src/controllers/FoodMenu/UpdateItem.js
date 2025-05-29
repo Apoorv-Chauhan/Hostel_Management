@@ -1,7 +1,11 @@
-import menuschema from "../../../models/FoodMenuSchema.js";
+import menuschema from "../../../src/models/FoodMenuSchema.js";
 
 const updateMenu=async(req,res) => {
     try{
+
+          if(req.user.role!=="Admin" && req.user.role!=="Chef"){
+            return res.status(403).json({success:false,message:"Access Denied: Admins Only"})
+        }
 
         const{ MealTime,Menu:menuData }=req.body;
 
