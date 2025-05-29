@@ -1,7 +1,11 @@
 import Register from "../../models/Register.js";
-
+import User from "../../models/User.js";
 const deleteuser=async(req,res)=>{
     try{
+
+        if (req.user.role !== "Admin") {
+        return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
+        }
         const {id}=req.params;
 
         const deleteuser=await Register.findByIdAndDelete(id);

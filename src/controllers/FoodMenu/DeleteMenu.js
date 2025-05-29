@@ -1,8 +1,13 @@
-import menuschema from "../../../models/FoodMenuSchema.js";
+import menuschema from "../../models/FoodMenuSchema.js";
 import mongoose from "mongoose";
 
 const deleteMenu=async(req,res)=>{
     try{
+        
+          if(req.user.role!=="Admin" && req.user.role!=="Chef"){
+            return res.status(403).json({success:false,message:"Access Denied: Admins Only"})
+        }
+
         const {id}=req.params;
         if (!mongoose.Types.ObjectId.isValid(id)) {return res.status(400).json({ success: false, message: "Invalid ID format" });}
 
