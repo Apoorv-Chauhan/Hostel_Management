@@ -2,12 +2,13 @@ import express from "express"
 import createRoom from "../controllers/roomController/CreateRoom.js";
 import updateRoom from "../controllers/roomController/updateRoom.js";
 import deleteRoom from "../controllers/roomController/deleteRoom.js";
+import protect from "../utils/authMiddleware.js";
 
-const router = express.Router();
+const roomRouter = express.Router();
 
 // Routes for Room
-router.post("/createRoom", createRoom);
-router.put("/updateRoom/:id", updateRoom);
-router.delete("/deleteRoom/:id", deleteRoom); 
+roomRouter.post("/createRoom",protect, createRoom);
+roomRouter.put("/updateRoom/:id",protect, updateRoom);
+roomRouter.delete("/deleteRoom/:id",protect, deleteRoom); 
 
-export default router;
+export default roomRouter;
