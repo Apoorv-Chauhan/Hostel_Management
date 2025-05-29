@@ -18,7 +18,12 @@ import employeeRoutes  from "./src/routes/employeeRoutes.js";
 import roomRouter  from "./src/routes/roomRoutes.js";
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
-import employeeRouter from "./src/routes/employeeRoutes.js";
+import employeeRouter from "./src/routes/employeeRoutes.js"
+import RemainderRouter from "./src/routes/remainderRoute.js";
+import RoomRouter from "./src/routes/roomRentRoutes.js";
+
+import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
+
 const port = process.env.PORT || 5000;
 
 const app = express();
@@ -52,21 +57,18 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
 app.use("/api/inventory/v1", inventoryRoutes);
 app.use("/api/expenses/v1", expensesRoutes);  
-
-app.use("/api/employee/v1",employeeRoutes);
+app.use("/api/employee/v1", employeeRouter);
+app.use("/api/rooms/v1", roomRouter);
 app.use("/api/register/v1",registerroute)
 app.use("/api/kitchen/v1", foodMenuRouter);
 app.use("/api/rooms/v1", roomRouter);
-
-
-
-
-//certificate
+app.use("/api/birthday/v1", RemainderRouter);
+app.use("/api/payement/v1",RoomRouter);
+app.use("/api/electricity/v1", electricityBillRouter);
 app.use("/api/v1/certificate", certificateRoutes);
-
-//complaint
-
 app.use("/api/v1/complaint", complaintRoutes);
+
+
 async function startServer() {
   try {
     await connectDb();
