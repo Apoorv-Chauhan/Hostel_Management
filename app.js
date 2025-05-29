@@ -18,6 +18,7 @@ import employeeRoutes  from "./src/routes/employeeRoutes.js";
 import roomRouter  from "./src/routes/roomRoutes.js";
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
+import employeeRouter from "./src/routes/employeeRoutes.js";
 const port = process.env.PORT || 5000;
 
 const app = express();
@@ -51,10 +52,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/users/v1", userRoutes);
 app.use("/api/inventory/v1", inventoryRoutes);
 app.use("/api/expenses/v1", expensesRoutes);  
+
 app.use("/api/employee/v1",employeeRoutes);
 app.use("/api/register/v1",registerroute)
 app.use("/api/kitchen/v1", foodMenuRouter);
 app.use("/api/rooms/v1", roomRouter);
+
 
 
 
