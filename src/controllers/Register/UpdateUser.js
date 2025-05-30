@@ -1,8 +1,13 @@
 import { validate } from "uuid";
 import Register from "../../models/Register.js";
-
+import User from "../../models/User.js";
 const updateuser=async(req,res)=>{
     try{
+        
+        if (req.user.role !== "Admin") {
+        return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
+        }
+
         const {id}=req.params;
         const{
             DateOfJoining,

@@ -35,6 +35,11 @@ const payrollSchema = new Schema(
       type: Number,
       required: true,
     },
+    branch: {
+      type: String,
+      required: true,
+      trim: true,
+    },
   },
   {
     timestamps: true,

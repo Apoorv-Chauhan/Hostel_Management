@@ -31,6 +31,11 @@ const complaintSchema = new Schema(
       default: "pending",
       trim: true,
     },
+    branch: {
+      type: String,
+      required: true,
+      trim: true,
+    },
   },
   {
     timestamps: true,

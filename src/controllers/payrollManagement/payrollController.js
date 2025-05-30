@@ -16,6 +16,7 @@ const addPayroll = async (req, res) => {
       balance,
       overtime,
       status,
+      branch,
     } = req.body;
 
     // validation
@@ -28,7 +29,8 @@ const addPayroll = async (req, res) => {
       !advance,
       !balance,
       !overtime,
-      !status?.trim())
+      !status?.trim(),
+      !branch?.trim())
     ) {
       return res
         .status(400)
@@ -46,6 +48,7 @@ const addPayroll = async (req, res) => {
       balance,
       overtime,
       status: status.toLowerCase(),
+      branch,
     });
 
     if (!result) {

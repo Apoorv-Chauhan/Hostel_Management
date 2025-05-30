@@ -3,7 +3,7 @@ import { Complaint } from "../../models/Complaint.js";
 const addComplaint = async (req, res) => {
   try {
     // complaint data
-    const { floor, room_no, date, issue, issue_description } = req.body;
+    const { floor, room_no, date, issue, issue_description, branch } = req.body;
 
     // validation
     if (
@@ -11,7 +11,8 @@ const addComplaint = async (req, res) => {
       !room_no?.trim() ||
       !date?.trim() ||
       !issue?.trim() ||
-      !issue_description?.trim()
+      !issue_description?.trim() ||
+      !branch?.trim()
     ) {
       return res
         .status(400)
@@ -26,6 +27,7 @@ const addComplaint = async (req, res) => {
       date,
       issue,
       issue_description,
+      branch,
     });
 
     if (!result) {

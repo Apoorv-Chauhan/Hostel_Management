@@ -8,6 +8,18 @@ const userSchema = new mongoose.Schema(
     username: { type: String, required: true, unique: true, trim: true },
     phoneNo: { type: String, required: true, trim: true },
     password: { type: String, required: true },
+    branchName: {
+      type: String,
+      required: true,
+      enum: [
+        "IOB Men's Hostel",
+        "Rameswaram Men's Hostel",
+        "New Men's Hostel",
+        "Womens Hostel",
+        "Common"
+      ],
+      trim: true,
+    },
   },
   { timestamps: true }
 );
@@ -15,23 +27,6 @@ const userSchema = new mongoose.Schema(
 const User = mongoose.model("User", userSchema);
 
 export default User;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
