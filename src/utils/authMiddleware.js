@@ -12,7 +12,9 @@ const protect = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 
-    req.user = await User.findOne({ uuid: decoded.uuid }).select("-password -refreshToken");
+    req.user = await User.findById(decoded.uuid).select(
+      "-password -refreshToken"
+    );
     if (!req.user) {
       res.status(401).json({ error: "Not Authorized, User Not Found" });
       return;
@@ -27,3 +29,4 @@ const protect = async (req, res, next) => {
 
 
 export default protect;
+
