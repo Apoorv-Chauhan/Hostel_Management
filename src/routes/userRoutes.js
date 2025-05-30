@@ -13,7 +13,6 @@ import { refreshAccessToken } from "../controllers/userController/refereshAccess
 
 const router = express.Router();
 
-// Define routes
 
 router.post("/signup", SignUp );
 
