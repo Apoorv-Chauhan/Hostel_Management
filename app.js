@@ -14,6 +14,7 @@ import userRoutes from "./src/routes/userRoutes.js";
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
 import { payrollRoutes } from "./src/routes/payrollRoutes.js";
+import { dailyExpenseRoutes } from "./src/routes/dailyExpenseRoutes.js";
 
 const port = process.env.PORT || 5000;
 
@@ -48,6 +49,9 @@ app.use("/api/v1/complaint", complaintRoutes);
 
 //payroll management
 app.use("/api/v1/payroll", payrollRoutes);
+
+//daily expense
+app.use("/api/v1/daily_expense", dailyExpenseRoutes);
 
 // Start server
 async function startServer() {
