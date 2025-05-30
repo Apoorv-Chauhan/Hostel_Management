@@ -9,22 +9,27 @@ const complaintSchema = new Schema(
     room_no: {
       type: String,
       required: true,
+      trim: true,
     },
     date: {
       type: String,
       required: true,
+      trim: true,
     },
     issue: {
       type: String,
       required: true,
+      trim: true,
     },
     issue_description: {
       type: String,
       required: true,
+      trim: true,
     },
     status: {
       type: String,
       default: "pending",
+      trim: true,
     },
   },
   {

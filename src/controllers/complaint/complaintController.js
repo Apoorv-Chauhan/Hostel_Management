@@ -1,24 +1,5 @@
 import { Complaint } from "../../models/Complaint.js";
 
-// info -
-//  addComplaint ->
-//  route ->post : /api/v1/complaint/add
-// data format->
-//   floor(number), room_no, date(string), issue, issue_description
-
-//  get All Complaint ->
-//  route ->get : /api/v1/complaint/
-
-//  update Complaint ->
-//  route ->patch : /api/v1/complaint/update/id
-
-//  update Status ->
-//  route ->patch : /api/v1/complaint/change_status/id
-// data type -> "pending" , "solved" , "working"
-
-//  delete Complaint ->
-//  route ->delete : /api/v1/complaint/id
-
 const addComplaint = async (req, res) => {
   try {
     // complaint data

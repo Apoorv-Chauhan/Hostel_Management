@@ -13,6 +13,8 @@ import { EventEmitter } from "events";
 EventEmitter.defaultMaxListeners = 20; 
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
+
+import { payrollRoutes } from "./src/routes/payrollRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
 import employeeRoutes  from "./src/routes/employeeRoutes.js";
 import roomRouter  from "./src/routes/roomRoutes.js";
@@ -23,6 +25,7 @@ import RemainderRouter from "./src/routes/remainderRoute.js";
 import RoomRouter from "./src/routes/roomRentRoutes.js";
 
 import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
+
 
 const port = process.env.PORT || 5000;
 
@@ -67,6 +70,7 @@ app.use("/api/payement/v1",RoomRouter);
 app.use("/api/electricity/v1", electricityBillRouter);
 app.use("/api/v1/certificate", certificateRoutes);
 app.use("/api/v1/complaint", complaintRoutes);
+app.use("/api/v1/payroll", payrollRoutes);
 
 
 async function startServer() {
