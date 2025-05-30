@@ -10,7 +10,15 @@ const addElectricityBill = async (req, res) => {
       Amount,
       Sharing,
       Status,
+      branchName,
     } = req.body;
+
+    if (
+      !RoomNo || !Month || PrevMonth == null || CurrentMonth == null ||
+      Amount == null || Sharing == null || !branchName
+    ) {
+      return res.status(400).json({ message: "Missing required fields." });
+    }
 
     const lastBill = await ElectricityBill.findOne().sort({ SNo: -1 });
 
@@ -30,6 +38,7 @@ const addElectricityBill = async (req, res) => {
       Amount,
       Sharing,
       Status,
+      branchName,
     });
 
     res.status(201).json({
