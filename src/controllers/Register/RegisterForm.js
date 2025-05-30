@@ -1,13 +1,18 @@
 import Register from "../../models/Register.js";
-
+import User from "../../models/User.js";
 const register=async(req,res)=>{
     try{
+
+        if (req.user.role !== "Admin") {
+        return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
+        }
+
         const{
             DateOfJoining,
             RoomNo,
             BillNo,
             Name,
-            Dob,
+            DateOfBirth,
             MobileNo,
             SameAsWhatsapp,
             Whatsapp,
@@ -28,7 +33,7 @@ const register=async(req,res)=>{
         
         if(exisitinguser){
             const errorfield=exisitinguser.MobileNo==MobileNo ? "PhoneNumber":
-            exisitinguser.AddharNumber==AddharNumber;
+            exisitinguser.AddharNumber==AddharNumber ? "AadharNumber" : "UnknownField";
             return res
             .status(400)
             .json({success:false,message:`${errorfield} is already registered.`});
@@ -40,7 +45,7 @@ const register=async(req,res)=>{
             RoomNo,
             BillNo,
             Name,
-            Dob,
+            DateOfBirth:new Date( DateOfBirth.split('-').reverse().join('-')),
             MobileNo,
             SameAsWhatsapp,
             Whatsapp:SameAsWhatsapp ? MobileNo : Whatsapp,
