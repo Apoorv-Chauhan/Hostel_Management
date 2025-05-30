@@ -13,6 +13,16 @@ const electricityBillSchema = new mongoose.Schema({
     enum: ["paid", "unpaid"],
     default: "unpaid",
     required: true
+  },
+  branchName: {
+    type: String,
+    required: true,
+    enum: [
+      "IOB Men's Hostel",
+      "Rameswaram Men's Hostel",
+      "New Men's Hostel",
+      "Womens Hostel",
+    ],
   }
 }, {
   timestamps: true
