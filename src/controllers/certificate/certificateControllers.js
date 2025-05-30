@@ -1,30 +1,5 @@
 import { Certificate } from "../../models/Certificate.js";
 
-// info - all data string type
-//  addCertificate ->
-//  route ->post : /api/v1/certificate/add
-// data format->
-//  certificate_name,
-//       certificate_no,
-//       branch,
-//       remainder_date,
-//       renewal_date,
-
-//  get All Certificate ->
-//  route ->get : /api/v1/certificate/
-
-//  update Certificate ->
-//  route ->patch : /api/v1/certificate/id
-// data format for update->
-//  certificate_name,
-//       certificate_no,
-//       branch,
-//       remainder_date,
-//       renewal_date,
-
-//  delete Certificate ->
-//  route ->delete : /api/v1/certificate/id
-
 const addCertificate = async (req, res) => {
   try {
     // certificate data
