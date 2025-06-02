@@ -63,6 +63,7 @@ const getAllDailyExpenses = async (req, res) => {
         success: "false",
         message: "only Admin can get fetch expenses",
       });
+
     }
 
     const result = await DailyExpense.find({});

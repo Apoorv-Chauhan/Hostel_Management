@@ -7,6 +7,7 @@ const addPayroll = async (req, res) => {
       return res
         .status(403)
         .json({ success: "false", message: "only Admin can add payroll" });
+
     }
     // Payroll data
     const {
@@ -79,6 +80,7 @@ const getAllPayrolls = async (req, res) => {
       return res
         .status(403)
         .json({ success: "false", message: "only Admin can get payroll data" });
+
     }
 
     const result = await Payroll.find({});
@@ -161,6 +163,7 @@ const deletePayroll = async (req, res) => {
       return res
         .status(403)
         .json({ success: "false", message: "only Admin can delete payroll" });
+
     }
 
     const { id } = req.params;

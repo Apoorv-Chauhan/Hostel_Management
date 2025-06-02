@@ -81,6 +81,7 @@ const getAllCertificates = async (req, res) => {
       return res
         .status(403)
         .json({ success: "false", message: "only Admin can get certificate" });
+
     }
 
     const result = await Certificate.find({});
@@ -112,6 +113,8 @@ const updateCertificate = async (req, res) => {
           success: "false",
           message: "only Admin can update certificate",
         });
+
+
     }
 
     const { id } = req.params;
@@ -183,6 +186,7 @@ const deleteCertificate = async (req, res) => {
           success: "false",
           message: "only Admin can delete certificate",
         });
+
     }
 
     const { id } = req.params;
