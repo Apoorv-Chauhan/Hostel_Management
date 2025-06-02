@@ -9,4 +9,22 @@ const getAllItems = async (req, res) => {
   }
 };
 
-export default getAllItems;
+const calculateKitchenExpenses = async () => {
+  try {
+    const items = await Expense.find({});
+    let totalExpenses = 0;
+
+    items.forEach((item) => {
+      if (item?.price) {
+        totalExpenses += item.price;
+      }
+    });
+
+    return totalExpenses;
+  } catch (error) {
+    console.error("Error in calculateKitchenExpenses:", error);
+    throw new Error("Internal server error.");
+  }
+};
+
+export { getAllItems,calculateKitchenExpenses};

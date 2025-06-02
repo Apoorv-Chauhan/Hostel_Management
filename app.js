@@ -23,8 +23,7 @@ import employeeRouter from "./src/routes/employeeRoutes.js"
 import RemainderRouter from "./src/routes/remainderRoute.js";
 import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
 import achievementRoutes from "./src/routes/achievementRoutes.js";
-
-
+import dashRouter from "./src/routes/dashboardRoutes.js";
 const port = process.env.PORT || 5000;
 const app = express();
 
@@ -70,6 +69,7 @@ app.use("/api/v1/certificate", certificateRoutes);
 app.use("/api/v1/complaint", complaintRoutes);
 app.use("/api/v1/payroll", payrollRoutes);
 app.use("/api/v1/daily_expense", dailyExpenseRoutes);
+app.use("/api/v1/dashboard",dashRouter);
 
 
 async function startServer() {

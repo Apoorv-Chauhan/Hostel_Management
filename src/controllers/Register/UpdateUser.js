@@ -10,6 +10,7 @@ const updateuser=async(req,res)=>{
 
         const {id}=req.params;
         const{
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
@@ -33,6 +34,7 @@ const updateuser=async(req,res)=>{
         const updateuser=await Register.findByIdAndUpdate(
             id,
             {
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
