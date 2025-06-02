@@ -6,26 +6,17 @@ const deleteElectricityBillById = async (req, res) => {
     const { id } = req.params;
 
     if (!id) {
-      return res.status(400).json({
-        success: false,
-        message: "Electricity bill ID is required.",
-      });
+      return res.status(400).json({ success: false, message: "Electricity bill ID is required." });
     }
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid electricity bill ID format.",
-      });
+      return res.status(400).json({ success: false, message: "Invalid electricity bill ID format." });
     }
 
     const deletedBill = await ElectricityBill.findByIdAndDelete(id);
 
     if (!deletedBill) {
-      return res.status(404).json({
-        success: false,
-        message: "Electricity bill not found.",
-      });
+      return res.status(404).json({ success: false, message: "Electricity bill not found." });
     }
 
     res.status(200).json({
@@ -34,10 +25,7 @@ const deleteElectricityBillById = async (req, res) => {
     });
   } catch (error) {
     console.error("Error deleting electricity bill:", error);
-    res.status(500).json({
-      success: false,
-      message: "Server error.",
-    });
+    res.status(500).json({ success: false, message: "Server error." });
   }
 };
 

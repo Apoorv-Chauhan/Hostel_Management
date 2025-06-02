@@ -20,6 +20,7 @@ const userSchema = new mongoose.Schema(
       ],
       trim: true,
     },
+    refreshToken: { type: String},
   },
   { timestamps: true }
 );
@@ -27,10 +28,6 @@ const userSchema = new mongoose.Schema(
 const User = mongoose.model("User", userSchema);
 
 export default User;
-
-
-
-
 
 
 

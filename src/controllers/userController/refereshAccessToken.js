@@ -29,7 +29,7 @@ const refreshAccessToken = async (req, res) => {
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'Strict',
     }
-    generateToken(res, user.uuid);
+    generateToken(res, user._id);
 
     const newRefreshToken = jwt.sign({ userId: user._id }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
 
