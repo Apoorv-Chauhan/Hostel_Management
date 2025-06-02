@@ -11,6 +11,8 @@ import protect from "../utils/authMiddleware.js";
 
 const router = express.Router();
 
+router.use(protect);
+
 router.post("/add", addComplaint);
 router.get("/", getAllComplaints);
 router.put("/update/:id", updateComplaint);
