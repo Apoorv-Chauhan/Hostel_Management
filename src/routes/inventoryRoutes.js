@@ -10,6 +10,6 @@ const router = express.Router();
 router.post('/add', addItem);
 router.get('/', getAllItems);
 router.put('/update/:id', updateItem);
-router.delete('/:id', deleteItem);
+router.delete('/delete/:id', deleteItem);
 
 export default router;

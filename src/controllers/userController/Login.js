@@ -1,9 +1,8 @@
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import User from "../../models/User.js";
 import generateToken from "../../utils/generateToken.js";
-
-const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret_key";
+import { generateUserData } from "../../utils/generateUserData.js";
+import jwt from "jsonwebtoken";
 
 const login = async (req, res) => {
   try {
@@ -30,25 +29,30 @@ const login = async (req, res) => {
         .json({ success: false, message: "Invalid username or password." });
     }
 
-
-    const payload = {
-      userId: user._id,
-      username: user.username,
-      role: user.role,
-    };
-
-    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1h" });
-
-
+    const userData = await generateUserData(user);
     generateToken(res, user._id);
 
+    const refreshToken = jwt.sign({ userId: user._id }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
 
-    res.status(200).json({
+      // Store the refresh token in the user document
+    user.refreshToken = refreshToken;
+    await user.save();
+
+    console.log("Refresh token", refreshToken);
+    
+    const cookieObj = {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'Strict',
+    }
+
+    res
+    .cookie('refreshToken', refreshToken, cookieObj)
+    .status(200).json({
       success: true,
       message: "Login successful",
-
-      user: { username: user.username, role: user.role },
-      token,
+      user:userData,
+      RefreshToken:refreshToken
     });
 
   } catch (error) {

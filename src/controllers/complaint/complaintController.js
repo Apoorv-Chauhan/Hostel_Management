@@ -1,28 +1,17 @@
 import { Complaint } from "../../models/Complaint.js";
 
-// info -
-//  addComplaint ->
-//  route ->post : /api/v1/complaint/add
-// data format->
-//   floor(number), room_no, date(string), issue, issue_description
-
-//  get All Complaint ->
-//  route ->get : /api/v1/complaint/
-
-//  update Complaint ->
-//  route ->patch : /api/v1/complaint/update/id
-
-//  update Status ->
-//  route ->patch : /api/v1/complaint/change_status/id
-// data type -> "pending" , "solved" , "working"
-
-//  delete Complaint ->
-//  route ->delete : /api/v1/complaint/id
-
 const addComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can raise a complaint",
+      });
+    }
+
     // complaint data
-    const { floor, room_no, date, issue, issue_description } = req.body;
+    const { floor, room_no, date, issue, issue_description, branch } = req.body;
 
     // validation
     if (
@@ -30,7 +19,8 @@ const addComplaint = async (req, res) => {
       !room_no?.trim() ||
       !date?.trim() ||
       !issue?.trim() ||
-      !issue_description?.trim()
+      !issue_description?.trim() ||
+      !branch?.trim()
     ) {
       return res
         .status(400)
@@ -45,6 +35,7 @@ const addComplaint = async (req, res) => {
       date,
       issue,
       issue_description,
+      branch,
     });
 
     if (!result) {
@@ -68,6 +59,14 @@ const addComplaint = async (req, res) => {
 
 const getAllComplaints = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can request for complaints data",
+      });
+    }
+
     const result = await Complaint.find({});
     if (!result) {
       return res
@@ -89,6 +88,14 @@ const getAllComplaints = async (req, res) => {
 
 const updateComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can update complaint",
+      });
+    }
+
     const { id } = req.params;
 
     const updateData = req.body;
@@ -143,6 +150,13 @@ const updateComplaint = async (req, res) => {
 
 const deleteComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can delete a complaint",
+      });
+    }
     const { id } = req.params;
 
     if (!id) {
@@ -173,6 +187,14 @@ const deleteComplaint = async (req, res) => {
 
 const changeComplaintStatus = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can change complaint status",
+      });
+    }
+
     const { id } = req.params;
 
     let { status } = req.body;

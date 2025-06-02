@@ -1,8 +1,12 @@
-import menuschema from "../../../models/FoodMenuSchema.js";
+import menuschema from "../../models/FoodMenuSchema.js";
+import User from "../../models/User.js";
 
 const getMenu=async(req,res) => {
     try{
 
+        if (req.user.role !== "Admin" && req.user.role !=="Chef") {
+      return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
+    }
         const getmenu=await menuschema.find();
         
 

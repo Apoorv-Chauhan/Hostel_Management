@@ -1,32 +1,14 @@
 import { Certificate } from "../../models/Certificate.js";
 
-// info - all data string type
-//  addCertificate ->
-//  route ->post : /api/v1/certificate/add
-// data format->
-//  certificate_name,
-//       certificate_no,
-//       branch,
-//       remainder_date,
-//       renewal_date,
-
-//  get All Certificate ->
-//  route ->get : /api/v1/certificate/
-
-//  update Certificate ->
-//  route ->patch : /api/v1/certificate/id
-// data format for update->
-//  certificate_name,
-//       certificate_no,
-//       branch,
-//       remainder_date,
-//       renewal_date,
-
-//  delete Certificate ->
-//  route ->delete : /api/v1/certificate/id
-
 const addCertificate = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can add certificate" });
+    }
+
     // certificate data
     const {
       certificate_name,
@@ -94,6 +76,14 @@ const addCertificate = async (req, res) => {
 
 const getAllCertificates = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can get certificate" });
+
+    }
+
     const result = await Certificate.find({});
     if (!result) {
       return res
@@ -115,6 +105,18 @@ const getAllCertificates = async (req, res) => {
 
 const updateCertificate = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({
+          success: "false",
+          message: "only Admin can update certificate",
+        });
+
+
+    }
+
     const { id } = req.params;
 
     const updateData = req.body;
@@ -176,6 +178,17 @@ const updateCertificate = async (req, res) => {
 
 const deleteCertificate = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({
+          success: "false",
+          message: "only Admin can delete certificate",
+        });
+
+    }
+
     const { id } = req.params;
 
     if (!id) {
