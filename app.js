@@ -29,10 +29,7 @@ import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
 import employeeRouter from "./src/routes/employeeRoutes.js"
 import RemainderRouter from "./src/routes/remainderRoute.js";
 import RoomRouter from "./src/routes/roomRentRoutes.js";
-
 import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
-
-import userRoutes from "./src/routes/userRoutes.js";
 import achievementRoutes from "./src/routes/achievementRoutes.js";
 
 const port = process.env.PORT || 5000;
