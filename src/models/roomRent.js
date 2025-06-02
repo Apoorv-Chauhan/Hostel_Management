@@ -10,7 +10,8 @@ const rentschema=new mongoose.Schema({
     Advance:{type:String,required:true},
     Balance:{type:String,required:true},
     Status:{type:String,enum:["paid","unpaid"],required:true},
-    PayementMethod:{type:String,enum:["offline-cash","online-Gpay","online-Paytm","online-Others"],required:true}
+    PayementMethod:{type:String,enum:["offline","online"],required:true},
+    Mode:{type:String,enum:["cash","gpay","paytm","others"],required:true},
 });
 const roomRent=mongoose.model("RoomRent",rentschema);
 export default roomRent;

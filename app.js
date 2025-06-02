@@ -24,6 +24,7 @@ import RemainderRouter from "./src/routes/remainderRoute.js";
 import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
 import achievementRoutes from "./src/routes/achievementRoutes.js";
 import dashRouter from "./src/routes/dashboardRoutes.js";
+import RoomrentRouter from "./src/routes/roomRentRoutes.js";
 
 
 
@@ -73,6 +74,7 @@ app.use("/api/v1/complaint", complaintRoutes);
 app.use("/api/v1/payroll", payrollRoutes);
 app.use("/api/v1/daily_expense", dailyExpenseRoutes);
 app.use("/api/v1/dashboard",dashRouter);
+app.use("/api/payement/v1/",RoomrentRouter)
 
 
 
