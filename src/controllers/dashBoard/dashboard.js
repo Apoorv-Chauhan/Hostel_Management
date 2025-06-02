@@ -2,6 +2,7 @@ import { getBirthDayData } from "../remainder/remainder.js";
 import { Complaint } from "../../models/Complaint.js";
 import getRoomSummary from "../roomController/getRooms.js";
 import {getAllItems,calculateKitchenExpenses} from "../expenses/getAllItems.js";
+import Summary from "../../models/summary.js";
 const getDashboard = async (req, res) => {
     try {
         if(req.user.role !== "Admin"){
@@ -12,7 +13,9 @@ const getDashboard = async (req, res) => {
         const pendingcount=await Complaint.countDocuments({status:"pending"});
         const birthdayInfo = await getBirthDayData();
         const totalExpenses = await calculateKitchenExpenses();
-        
+        const summary = await Summary.findOne().select("totalPresent").lean();
+
+         const totalPresent = summary ? summary.totalPresent : 0;
 
         res.status(200).json({
             success: true,
@@ -21,6 +24,7 @@ const getDashboard = async (req, res) => {
                 totalExpenses,
                 pendingcount,
                 birthday: birthdayInfo,
+                totalPresent,
         
             }
         });

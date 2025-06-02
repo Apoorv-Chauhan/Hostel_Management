@@ -1,5 +1,5 @@
-import Room from '../models/Room.js';
-import Register from '../models/Register.js';
+import Room from '../../models/Room.js';
+import Register from '../../models/Register.js';
 
 export const getAllRoomDataWithUsers = async (req, res) => {
   try {
@@ -14,7 +14,9 @@ export const getAllRoomDataWithUsers = async (req, res) => {
         roomNo: room.RoomNo,
         noOfMembers: usersInRoom.length,
         Name: usersInRoom.map(user => ({
+          id:user._id,
           name: user.Name,
+          foodType: user.FoodType
         }))
       });
 

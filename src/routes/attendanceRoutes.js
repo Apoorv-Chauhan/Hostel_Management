@@ -1,9 +1,11 @@
-import express from 'express';
-import { getAllRoomDataWithUsers } from '../controllers/AttendanceController.js';
+    import express from 'express';
+    import { getAllRoomDataWithUsers } from '../controllers/Attendance/AttendanceController.js';
+    import { markAttendanceAndGetSummary } from '../controllers/Attendance/updatestatus.js';
+    const router = express.Router();
 
-const router = express.Router();
+    router.get("/room-data", getAllRoomDataWithUsers);
+    router.post('/rooms-with-users', markAttendanceAndGetSummary);
 
-router.get("/room-data", getAllRoomDataWithUsers);
-
-export default router;
+   export { router as attendanceRouter };
+;
 
