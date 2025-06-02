@@ -9,7 +9,6 @@ const createEmployee = async (req, res) => {
       return res.status(400).json({ success: false, message: "All fields are required and must not be empty." });
     }
 
-    // Normalize branchName
     const branchMapping = {
       "iob mens hostel": "IOB Men's Hostel",
       "rameswaram mens hostel": "Rameswaram Men's Hostel",

@@ -1,5 +1,15 @@
 import { Complaint } from "../../models/Complaint.js";
 
+
+let totalComplaints = 0;
+let pendingComplaints = 0;
+
+const updateComplaintCounts = async () => {
+  totalComplaints = await Complaint.countDocuments();
+  pendingComplaints = await Complaint.countDocuments({ status: "pending" });
+};
+
+updateComplaintCounts();
 const addComplaint = async (req, res) => {
   try {
     // complaint data
