@@ -1,6 +1,3 @@
-
-
-
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
@@ -8,8 +5,6 @@ import cookieParser from "cookie-parser";
 import { connectDb } from "./src/config/dbConfig.js";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
-import path from "path";
-
 dotenv.config();
 import inventoryRoutes from "./src/routes/inventoryRoutes.js";
 import expensesRoutes from "./src/routes/expensesRoutes.js";  
@@ -17,19 +12,15 @@ import { EventEmitter } from "events";
 EventEmitter.defaultMaxListeners = 20; 
 import { certificateRoutes } from "./src/routes/certificateRoutes.js";
 import { complaintRoutes } from "./src/routes/complaintRoutes.js";
-
 import { payrollRoutes } from "./src/routes/payrollRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
-
 import { dailyExpenseRoutes } from "./src/routes/dailyExpenseRoutes.js";
-import employeeRoutes  from "./src/routes/employeeRoutes.js";
 import roomRouter  from "./src/routes/roomRoutes.js";
 import registerroute from "./src/routes/RegisterRoute.js";
 import foodMenuRouter from "./src/routes/FoodMenuRoute.js";
 import attendanceRoutes from "./src/routes/attendanceRoutes.js";
 import employeeRouter from "./src/routes/employeeRoutes.js"
 import RemainderRouter from "./src/routes/remainderRoute.js";
-import RoomRouter from "./src/routes/roomRentRoutes.js";
 import electricityBillRouter from "./src/routes/electricityBillRoutes.js"
 import achievementRoutes from "./src/routes/achievementRoutes.js";
 
