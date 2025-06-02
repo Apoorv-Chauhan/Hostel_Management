@@ -7,9 +7,10 @@ const addDailyExpense = async (req, res) => {
 
     // check role
     if (req.user.role !== "Admin") {
-      return res
-        .status(403)
-        .json({ message: "only Admin can add Daily Expense" });
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin can add Daily Expense",
+      });
     }
 
     // validation
@@ -58,9 +59,11 @@ const getAllDailyExpenses = async (req, res) => {
   try {
     // check role
     if (req.user.role.toLowerCase().trim() !== "admin") {
-      return res
-        .status(403)
-        .json({ message: "only Admin can get fetch expenses" });
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin can get fetch expenses",
+      });
+
     }
 
     const result = await DailyExpense.find({});
@@ -86,9 +89,10 @@ const updateDailyExpense = async (req, res) => {
   try {
     // check role
     if (req.user.role !== "Admin") {
-      return res
-        .status(403)
-        .json({ message: "only Admin can update Daily expense" });
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin can update Daily expense",
+      });
     }
 
     const { id } = req.params;
@@ -140,9 +144,10 @@ const deleteDailyExpense = async (req, res) => {
   try {
     // check role
     if (req.user.role !== "Admin") {
-      return res
-        .status(403)
-        .json({ message: "only Admin can delete Daily Expense" });
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin can delete Daily Expense",
+      });
     }
 
     const { id } = req.params;

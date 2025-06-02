@@ -6,7 +6,7 @@ const addCertificate = async (req, res) => {
     if (req.user.role.toLowerCase().trim() !== "admin") {
       return res
         .status(403)
-        .json({ message: "only Admin can add certificate" });
+        .json({ success: "false", message: "only Admin can add certificate" });
     }
 
     // certificate data
@@ -80,7 +80,8 @@ const getAllCertificates = async (req, res) => {
     if (req.user.role.toLowerCase().trim() !== "admin") {
       return res
         .status(403)
-        .json({ message: "only Admin can get certificate" });
+        .json({ success: "false", message: "only Admin can get certificate" });
+
     }
 
     const result = await Certificate.find({});
@@ -108,7 +109,12 @@ const updateCertificate = async (req, res) => {
     if (req.user.role.toLowerCase().trim() !== "admin") {
       return res
         .status(403)
-        .json({ message: "only Admin can update certificate" });
+        .json({
+          success: "false",
+          message: "only Admin can update certificate",
+        });
+
+
     }
 
     const { id } = req.params;
@@ -176,7 +182,11 @@ const deleteCertificate = async (req, res) => {
     if (req.user.role.toLowerCase().trim() !== "admin") {
       return res
         .status(403)
-        .json({ message: "only Admin can delete certificate" });
+        .json({
+          success: "false",
+          message: "only Admin can delete certificate",
+        });
+
     }
 
     const { id } = req.params;

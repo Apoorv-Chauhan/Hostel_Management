@@ -2,6 +2,14 @@ import { Complaint } from "../../models/Complaint.js";
 
 const addComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can raise a complaint",
+      });
+    }
+
     // complaint data
     const { floor, room_no, date, issue, issue_description, branch } = req.body;
 
@@ -51,6 +59,14 @@ const addComplaint = async (req, res) => {
 
 const getAllComplaints = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can request for complaints data",
+      });
+    }
+
     const result = await Complaint.find({});
     if (!result) {
       return res
@@ -72,6 +88,14 @@ const getAllComplaints = async (req, res) => {
 
 const updateComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can update complaint",
+      });
+    }
+
     const { id } = req.params;
 
     const updateData = req.body;
@@ -126,6 +150,13 @@ const updateComplaint = async (req, res) => {
 
 const deleteComplaint = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can delete a complaint",
+      });
+    }
     const { id } = req.params;
 
     if (!id) {
@@ -156,6 +187,14 @@ const deleteComplaint = async (req, res) => {
 
 const changeComplaintStatus = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() === "chef") {
+      return res.status(403).json({
+        success: "false",
+        message: "only Admin and Warden can change complaint status",
+      });
+    }
+
     const { id } = req.params;
 
     let { status } = req.body;
