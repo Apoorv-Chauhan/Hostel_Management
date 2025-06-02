@@ -56,6 +56,13 @@ const addDailyExpense = async (req, res) => {
 
 const getAllDailyExpenses = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ message: "only Admin can get fetch expenses" });
+    }
+
     const result = await DailyExpense.find({});
     if (!result) {
       return res
