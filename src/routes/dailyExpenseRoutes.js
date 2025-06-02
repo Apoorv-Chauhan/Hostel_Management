@@ -9,9 +9,11 @@ import protect from "../utils/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/add", protect, addDailyExpense);
+router.use(protect);
+
+router.post("/add", addDailyExpense);
 router.get("/", getAllDailyExpenses);
-router.put("/:id", protect, updateDailyExpense);
-router.delete("/:id", protect, deleteDailyExpense);
+router.put("/:id", updateDailyExpense);
+router.delete("/:id", deleteDailyExpense);
 
 export { router as dailyExpenseRoutes };

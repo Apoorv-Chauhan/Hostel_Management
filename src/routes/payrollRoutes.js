@@ -10,9 +10,11 @@ import protect from "../utils/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/add", protect, addPayroll);
+router.use(protect);
+
+router.post("/add", addPayroll);
 router.get("/", getAllPayrolls);
-router.put("/:id", protect, updatePayroll);
-router.delete("/:id", protect, deletePayroll);
+router.put("/:id", updatePayroll);
+router.delete("/:id", deletePayroll);
 
 export { router as payrollRoutes };

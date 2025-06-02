@@ -5,7 +5,6 @@ const updateEmployee = async (req, res) => {
   try {
     const id = req.params.id.trim();
     const { staffName, role, shift, username, phoneNo, password, branchName } = req.body;
-
     if (![staffName, role, shift, username, phoneNo, branchName].every(field => typeof field === "string" && field.trim() !== "")) {
       return res.status(400).json({
         success: false,
@@ -46,16 +45,20 @@ const updateEmployee = async (req, res) => {
       phoneNo,
       branchName,
     };
+    
 
     if (password && password.trim() !== "") {
       const hashedPassword = await bcrypt.hash(password, 10);
       updateData.password = hashedPassword;
+      console.log("Password updated successfully.");
     }
 
     const updatedEmployee = await User.findByIdAndUpdate(id, updateData, {
       new: true,
       runValidators: true,
     });
+
+
 
     res.status(200).json({
       success: true,

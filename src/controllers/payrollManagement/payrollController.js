@@ -3,8 +3,11 @@ import { Payroll } from "../../models/Payroll.js";
 const addPayroll = async (req, res) => {
   try {
     // check role
-    if (req.user.role !== "Admin") {
-      return res.status(403).json({ message: "only Admin can add payroll" });
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can add payroll" });
+
     }
     // Payroll data
     const {
@@ -72,6 +75,14 @@ const addPayroll = async (req, res) => {
 
 const getAllPayrolls = async (req, res) => {
   try {
+    // check role
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can get payroll data" });
+
+    }
+
     const result = await Payroll.find({});
     if (!result) {
       return res
@@ -94,8 +105,10 @@ const getAllPayrolls = async (req, res) => {
 const updatePayroll = async (req, res) => {
   try {
     // check role
-    if (req.user.role !== "Admin") {
-      return res.status(403).json({ message: "only Admin can update payroll" });
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can update payroll" });
     }
 
     const { id } = req.params;
@@ -146,8 +159,11 @@ const updatePayroll = async (req, res) => {
 const deletePayroll = async (req, res) => {
   try {
     // check role
-    if (req.user.role !== "Admin") {
-      return res.status(403).json({ message: "only Admin can delete payroll" });
+    if (req.user.role.toLowerCase().trim() !== "admin") {
+      return res
+        .status(403)
+        .json({ success: "false", message: "only Admin can delete payroll" });
+
     }
 
     const { id } = req.params;
