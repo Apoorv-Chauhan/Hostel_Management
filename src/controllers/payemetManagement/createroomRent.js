@@ -18,7 +18,8 @@ const createRoomsRent= async(req,res)=>{
     Advance,
     Balance,
     Status,
-    PayementMethod
+    PayementMethod,
+    Mode
 }=req.body;
 
 const existuser=await roomRent.findOne({
@@ -41,7 +42,8 @@ const data=new roomRent({
     Advance,
     Balance,
     Status,
-    PayementMethod
+    PayementMethod,
+    Mode:PayementMethod==="offline"?"cash":Mode
 });
 await data.save();
 res.status(200).json({success:true,message:"Successfully Room Rent Created"});

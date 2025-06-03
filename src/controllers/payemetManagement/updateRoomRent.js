@@ -22,7 +22,8 @@ const updateRoomsRent= async(req,res)=>{
     Advance,
     Balance,
     Status,
-    PayementMethod
+    PayementMethod,
+    Mode
 }=req.body;
 
 
@@ -39,7 +40,8 @@ const updatedata=await roomRent.findByIdAndUpdate(
     Advance,
     Balance,
     Status,
-    PayementMethod
+    PayementMethod,
+    Mode:PayementMethod==="offline"?"cash":Mode
 },
 
 { new:true, runValidators:true }
