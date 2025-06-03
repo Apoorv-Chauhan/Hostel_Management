@@ -1,71 +1,67 @@
 import Register from '../../models/Register.js';
 import Attendance from '../../models/Attendance.js'; 
-import Summary from '../../models/summary.js'; // Your attendance model
+import Summary from '../../models/summary.js'; 
+import Room from '../../models/Room.js';
 
-export const markAttendanceAndGetSummary = async (req, res) => {
+
+ const markAttendanceAndGetSummary = async (req, res) => {
   try {
     const { attendanceList } = req.body;
-   
+
     if (!Array.isArray(attendanceList) || attendanceList.length === 0) {
       return res.status(400).json({ message: "Invalid attendance data" });
     }
 
-    const today = new Date(); 
-    const startOfDay = new Date(); 
-    startOfDay.setHours(0, 0, 0, 0);
+    const { role, branchName } = req.user;
 
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({ message: "Access Denied" });
+    }
 
-    const attendanceDocs = [];
+    const today = new Date();
+    const startOfDay = new Date(today.setHours(0, 0, 0, 0));
+
+    const attendanceEntries = [];
 
     for (const a of attendanceList) {
-      if (a.present) {
-        const user = await Register.findById(a.userId);
-        if (user) {
-          attendanceDocs.push({
-            userId: a.userId,
-            date: today,
-            roomNo: user.RoomNo, 
-          });
-        }
+      const idToSearch = a.userId || a.id;
+      if (!idToSearch) {
+        continue;
+      }
+
+      const user = await Register.findById(idToSearch);
+
+      if (user && (role === "Admin" || user.branchName === branchName)) {
+        const entry = {
+          userId: user._id,
+          userName: user.Name,
+          foodType: user.FoodType,
+          status: a.present,
+          roomNo: user.RoomNo,
+          floorNumber: user.Floor,
+          branchName: user.Branch
+        };
+        attendanceEntries.push(entry);
       }
     }
 
-   
-    const userIds = attendanceList.map(a => a.userId);
-    await Attendance.deleteMany({
-      date: { $gte: startOfDay },
-      userId: { $in: userIds }
-    });
-
-    
-    if (attendanceDocs.length > 0) {
-      await Attendance.insertMany(attendanceDocs);
-    }
-
-    const presentUserIds = attendanceDocs.map(doc => doc.userId);
-    const presentUsers = await Register.find({ _id: { $in: presentUserIds } });
-
-    const totalPresent = presentUsers.length;
-    const totalVeg = presentUsers.filter(u => u.FoodType === "Veg").length;
-    const totalNonVeg = presentUsers.filter(u => u.FoodType === "Non-Veg").length;
-    
-    
-    await Summary.findOneAndUpdate(
-      { date: startOfDay },
-      { totalPresent, totalVeg, totalNonVeg, date: startOfDay },
+    const attendanceDoc = await Attendance.findOneAndUpdate(
+      { date: startOfDay, branchName: branchName },
+      {
+        date: startOfDay,
+        branchName: branchName,
+        attendanceList: attendanceEntries
+      },
       { upsert: true, new: true }
     );
 
-
     res.status(200).json({
       message: "Attendance marked successfully",
-      totalPresent,
-      totalVeg,
-      totalNonVeg,
+      attendanceId: attendanceDoc._id
     });
 
   } catch (error) {
-    console.error("Error marking attendance:", error);
     res.status(500).json({ message: "Internal Server Error" });
   }
 };
+export default markAttendanceAndGetSummary;

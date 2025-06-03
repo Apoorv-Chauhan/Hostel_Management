@@ -1,27 +1,22 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const attendanceSchema = new mongoose.Schema({
-  date: {
-    type: Date,
-    required: true
-  },
-  roomNo: {
-    type: String,
-    required: true
-  },
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Register",
-    required: true
-  }
-  // status: {
-  //   type: String,
-  //   enum: ["Present", "Absent"],
-  //   required: true
-  // }
-}, {
-  timestamps: true
-});
+  date: { type: Date, required: true },
+  branchName: { type: String, required: true },
+  attendanceList: [
+    {
+      userId: mongoose.Schema.Types.ObjectId,
+      userName: String,
+      foodType: String,
+      status: Boolean,
+      roomNo: String,
+      floorNumber: String,
+      branchName: String
+    }
+  ]
+}, { timestamps: true });
 
-const Attendance = mongoose.model("Attendance", attendanceSchema);
-export default Attendance;
+
+attendanceSchema.index({  branchName: 1 }, { unique: true });
+
+export default mongoose.model("Attendance", attendanceSchema);
