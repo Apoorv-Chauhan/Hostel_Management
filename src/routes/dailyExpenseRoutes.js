@@ -1,10 +1,8 @@
 import express from "express";
-import {
-  addDailyExpense,
-  getAllDailyExpenses,
-  updateDailyExpense,
-  deleteDailyExpense,
-} from "../controllers/dailyExpense/dailyExpenseControllers.js";
+import { default as addDailyExpense } from "../controllers/dailyExpense/addDailyExpense.js";
+import { default as getAllDailyExpenses } from "../controllers/dailyExpense/getAllDailyExpenses.js";
+import { default as updateDailyExpense } from "../controllers/dailyExpense/updateDailyExpense.js";
+import { default as deleteDailyExpense } from "../controllers/dailyExpense/deleteDailyExpense.js";
 import protect from "../utils/authMiddleware.js";
 
 const router = express.Router();

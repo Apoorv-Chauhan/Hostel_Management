@@ -3,6 +3,13 @@ import User from "../../models/User.js";
 
 const createEmployee = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins Only"
+      });
+    }
+
     const { staffName, role, shift, username, phoneNo, password, branchName } = req.body;
 
     if (![staffName, role, shift, username, phoneNo, password, branchName].every(field => field && field.trim && field.trim() !== "")) {

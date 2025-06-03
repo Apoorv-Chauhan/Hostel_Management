@@ -2,7 +2,12 @@ import Inventory from "../../models/inventory.js";
 
 const addItem = async (req, res) => {
   try {
-    console.log("Add inventory item request body:", req.body);
+    if (req.user.role !== "Admin" && req.user.role !== "Chef") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins or Chefs Only",
+      });
+    }
 
     const { date, itemName, quantity, used } = req.body;
 
@@ -31,13 +36,10 @@ const addItem = async (req, res) => {
       balance
     });
 
-    console.log("Saving new inventory item:", newItem);
     await newItem.save();
-    console.log("Item saved successfully");
 
     res.status(201).json({ success: true, message: "Inventory item added successfully.", item: newItem });
   } catch (error) {
-    console.error("Add inventory item error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };

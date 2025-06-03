@@ -2,6 +2,12 @@ import ElectricityBill from "../../models/ElectricityBill.js";
 
 const addElectricityBill = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        message: "Access Denied: Admins Only",
+      });
+    }
+
     const {
       RoomNo,
       Month,
@@ -52,4 +58,5 @@ const addElectricityBill = async (req, res) => {
 };
 
 export default addElectricityBill;
+
 
