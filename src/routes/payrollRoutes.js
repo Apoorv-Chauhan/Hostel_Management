@@ -1,20 +1,19 @@
-import {
-  addPayroll,
-  getAllPayrolls,
-  updatePayroll,
-  deletePayroll,
-} from "../controllers/payrollManagement/payrollController.js";
-
 import express from "express";
-import protect from "../utils/authMiddleware.js";
+import { default as addPayroll } from "../controllers/payrollManagement/addPayroll.js";
+import { default as getAllPayrolls } from "../controllers/payrollManagement/getAllPayrolls.js";
+import { default as updatePayroll } from "../controllers/payrollManagement/updatePayroll.js";
+import { default as deletePayroll } from "../controllers/payrollManagement/deletePayroll.js";
+import protect from "../utils/authMiddleware.js"; 
 
 const router = express.Router();
 
-router.use(protect);
+router.use(protect); 
 
 router.post("/add", addPayroll);
-router.get("/", getAllPayrolls);
-router.put("/:id", updatePayroll);
-router.delete("/:id", deletePayroll);
+router.get("/all", getAllPayrolls);
+router.put("/update/:id", updatePayroll);
+router.delete("/delete/:id", deletePayroll);
 
 export { router as payrollRoutes };
+
+
