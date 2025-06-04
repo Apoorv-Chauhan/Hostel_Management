@@ -14,9 +14,9 @@ const attendanceSchema = new mongoose.Schema({
       branchName: String
     }
   ]
-}, { timestamps: true });
+});
 
 
-attendanceSchema.index({  branchName: 1 }, { unique: true });
+attendanceSchema.index({ date: 1, branchName: 1 }, { unique: true });
 
 export default mongoose.model("Attendance", attendanceSchema);

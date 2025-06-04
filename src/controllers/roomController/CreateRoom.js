@@ -1,4 +1,4 @@
-import Room from "../../models/Room.js";
+import Room from "../../models/room.js";
 
 const createRoom = async (req, res) => {
   try {
@@ -6,6 +6,7 @@ const createRoom = async (req, res) => {
       return res.status(403).json({success: false, message: "Access Denied: Admins Only." });
     }
     const {
+      branchName,
       Floor,
       RoomType,
       RoomNo,
@@ -26,6 +27,7 @@ const createRoom = async (req, res) => {
     }
 
     const newRoom = new Room({
+      branchName,
       Floor,
       RoomType,
       RoomNo,
