@@ -1,24 +1,23 @@
-// models/Summary.js
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const summarySchema = new mongoose.Schema({
-  date: {
-    type: Date,
-    default: Date.now
+  date: { type: Date, default: Date.now },
+  branchName: {
+    type: String,
+    required: true,
+    enum: [
+      "IOB Men's Hostel",
+      "Rameswaram Men's Hostel",
+      "New Men's Hostel",
+      "Womens Hostel",
+      "Common"
+    ],
+    trim: true,
+    unique: true, // 👈 Only branchName is unique
   },
-  totalPresent: {
-    type: Number,
-    required: true
-  },
-  totalVeg: {
-    type: Number,
-    required: true
-  },
-  totalNonVeg: {
-    type: Number,
-    required: true
-  }
+  totalPresent: { type: Number, default: 0 },
+  totalVeg: { type: Number, default: 0 },
+  totalNonVeg: { type: Number, default: 0 },
 });
 
-const Summary = mongoose.model("Summary", summarySchema);
-export default Summary;
+export default mongoose.model('Summary', summarySchema);

@@ -22,15 +22,18 @@ const todayBirthDay = (users) => {
 };
 
 
-const getBirthDayData = async () => {
-    
-    const users = await Register.find();
+const getBirthDayData = async (branchName) => {
+    let query = {};
+    if (branchName) {
+        query.branchName = branchName;
+    }
+    const users = await Register.find(query);
     const birthDay = todayBirthDay(users);
 
     if (birthDay.length === 0) {
-        return  null ;
+        return null;
     }
-    return birthDay[0];
+    return birthDay[0];  
 };
 
 const getBirthDay = async (req, res) => {

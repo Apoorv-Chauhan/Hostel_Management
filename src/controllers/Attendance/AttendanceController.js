@@ -1,4 +1,4 @@
-import Room from '../../models/Room.js';
+import Room from '../../models/room.js';
 import Register from '../../models/Register.js';
 
 
