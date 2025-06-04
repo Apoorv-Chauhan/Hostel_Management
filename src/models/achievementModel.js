@@ -7,6 +7,8 @@ const achievementSchema = new mongoose.Schema(
     branch: { type: String, required: true },
     position: { type: String, required: true },
     photo: { type: String, required: true },
+ 
+
   },
   { timestamps: true }
 );

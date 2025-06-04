@@ -3,6 +3,13 @@ import ElectricityBill from "../../models/ElectricityBill.js";
 
 const updateElectricityBillById = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins Only",
+      });
+    }
+
     const { id } = req.params;
     const updateData = req.body;
 
@@ -23,13 +30,11 @@ const updateElectricityBillById = async (req, res) => {
       return res.status(404).json({ success: false, message: "Electricity bill not found." });
     }
 
-    let isDifferent = false;
-    for (const key in updateData) {
-      if (existingBill[key] !== updateData[key]) {
-        isDifferent = true;
-        break;
-      }
-    }
+    
+    const isDifferent = Object.entries(updateData).some(([key, value]) => {
+
+      return String(existingBill[key]) !== String(value);
+    });
 
     if (!isDifferent) {
       return res.status(400).json({ success: false, message: "No changes detected in update data." });
@@ -52,4 +57,3 @@ const updateElectricityBillById = async (req, res) => {
 };
 
 export default updateElectricityBillById;
-

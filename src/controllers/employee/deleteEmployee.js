@@ -3,6 +3,13 @@ import User from "../../models/User.js";
 
 const deleteEmployee = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins Only",
+      });
+    }
+
     const { id } = req.params;
 
     if (!id) {
@@ -41,4 +48,5 @@ const deleteEmployee = async (req, res) => {
 };
 
 export default deleteEmployee;
+
 

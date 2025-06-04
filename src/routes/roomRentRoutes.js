@@ -5,13 +5,13 @@ import getalluserRent from "../controllers/payemetManagement/getallRoomRent.js";
 import updateRoomsRent from "../controllers/payemetManagement/updateRoomRent.js";
 import deleteRoomsRent from "../controllers/payemetManagement/deleteRoomRent.js";
 
-const RoomRouter = express.Router();
+const RoomrentRouter = express.Router();
 
 // RoomRouter.get("/getMenu",protect,createRoomsRent);
-RoomRouter.get("/getusersroomrent",protect,getalluserRent);
-RoomRouter.post("/createroomrent",protect,createRoomsRent);
-RoomRouter.put("/updateroomrent/:id",protect,updateRoomsRent);
-RoomRouter.delete("/deleteroomrent/:id",protect,deleteRoomsRent)
+RoomrentRouter.get("/getusersroomrent",protect,getalluserRent);
+RoomrentRouter.post("/createroomrent",protect,createRoomsRent);
+RoomrentRouter.put("/updateroomrent/:id",protect,updateRoomsRent);
+RoomrentRouter.delete("/deleteroomrent/:id",protect,deleteRoomsRent)
 
 
-export default RoomRouter;
+export default RoomrentRouter;

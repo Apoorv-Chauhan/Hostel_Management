@@ -3,6 +3,13 @@ import ElectricityBill from "../../models/ElectricityBill.js";
 
 const deleteElectricityBillById = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins Only",
+      });
+    }
+
     const { id } = req.params;
 
     if (!id) {

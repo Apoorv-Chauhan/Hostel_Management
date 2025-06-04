@@ -3,6 +3,13 @@ import User from "../../models/User.js";
 
 const updateEmployee = async (req, res) => {
   try {
+    if (req.user.role !== "Admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins Only",
+      });
+    }
+
     const id = req.params.id.trim();
     const { staffName, role, shift, username, phoneNo, password, branchName } = req.body;
 
@@ -13,8 +20,24 @@ const updateEmployee = async (req, res) => {
       });
     }
 
-    const existingEmployee = await User.findById(id);
+    // Normalize branch name
+    const branchMapping = {
+      "iob mens hostel": "IOB Men's Hostel",
+      "rameswaram mens hostel": "Rameswaram Men's Hostel",
+      "new mens hostel": "New Men's Hostel",
+      "womens hostel": "Womens Hostel",
+      "common": "Common"
+    };
+    const rawBranch = branchName.toLowerCase().trim();
+    const normalizedBranchName = branchMapping[rawBranch];
+    if (!normalizedBranchName) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid branch name. Accepted values are: IOB Mens Hostel, Rameswaram Mens Hostel, New Mens Hostel, Womens Hostel, Common"
+      });
+    }
 
+    const existingEmployee = await User.findById(id);
     if (!existingEmployee) {
       return res.status(404).json({
         success: false,
@@ -22,13 +45,25 @@ const updateEmployee = async (req, res) => {
       });
     }
 
+    // Check if username is changed and already taken
+    if (username !== existingEmployee.username) {
+      const usernameTaken = await User.findOne({ username });
+      if (usernameTaken) {
+        return res.status(400).json({
+          success: false,
+          message: "Username is already taken."
+        });
+      }
+    }
+
+    // Check if data is unchanged
     const isSameData =
       existingEmployee.staffName === staffName &&
       existingEmployee.role === role &&
       existingEmployee.shift === shift &&
       existingEmployee.username === username &&
       existingEmployee.phoneNo === phoneNo &&
-      existingEmployee.branchName === branchName &&
+      existingEmployee.branchName === normalizedBranchName &&
       (!password || await bcrypt.compare(password, existingEmployee.password));
 
     if (isSameData) {
@@ -44,12 +79,12 @@ const updateEmployee = async (req, res) => {
       shift,
       username,
       phoneNo,
-      branchName,
+      branchName: normalizedBranchName,
     };
 
     if (password && password.trim() !== "") {
-      const hashedPassword = await bcrypt.hash(password, 10);
-      updateData.password = hashedPassword;
+      updateData.password = await bcrypt.hash(password, 10);
+      console.log("Password updated successfully.");
     }
 
     const updatedEmployee = await User.findByIdAndUpdate(id, updateData, {
@@ -67,9 +102,10 @@ const updateEmployee = async (req, res) => {
         username: updatedEmployee.username,
         phoneNo: updatedEmployee.phoneNo,
         branchName: updatedEmployee.branchName,
-      }
+      },
     });
   } catch (error) {
+    console.error("Update employee error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };

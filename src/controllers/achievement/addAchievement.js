@@ -6,6 +6,7 @@ import fs from "fs";
 const uploadDir = 'uploads/achievements';
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, uploadDir);
@@ -18,7 +19,13 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage }).single("photo");
 
+
+
 export const addAchievement = (req, res) => {
+  if (!req.user || !["Admin", "Warden"].includes(req.user.role)) {
+    return res.status(403).json({ error: "Access denied. Only admin or warden can add achievements." });
+  }
+
   upload(req, res, async function (err) {
     if (err) {
       return res.status(400).json({ error: err.message });

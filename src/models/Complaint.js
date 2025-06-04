@@ -31,9 +31,16 @@ const complaintSchema = new Schema(
       default: "pending",
       trim: true,
     },
-    branch: {
+    branchName: {
       type: String,
       required: true,
+      enum: [
+        "IOB Men's Hostel",
+        "Rameswaram Men's Hostel",
+        "New Men's Hostel",
+        "Womens Hostel",
+        "Common"
+      ],
       trim: true,
     },
   },

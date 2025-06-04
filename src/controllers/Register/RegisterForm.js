@@ -8,6 +8,7 @@ const register=async(req,res)=>{
         }
 
         const{
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
@@ -41,6 +42,7 @@ const register=async(req,res)=>{
         }
 
         const newuser= new Register({
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,

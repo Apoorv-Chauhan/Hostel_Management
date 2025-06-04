@@ -1,6 +1,18 @@
 import mongoose from "mongoose";
 
 const userschema = new mongoose.Schema({
+  branchName: {
+      type: String,
+      required: true,
+      enum: [
+        "IOB Men's Hostel",
+        "Rameswaram Men's Hostel",
+        "New Men's Hostel",
+        "Womens Hostel",
+        "Common"
+      ],
+      trim: true,
+    },
   DateOfJoining: { type: Date, default: Date.now },
   RoomNo: { type: String,required: true},
   BillNo: { type: String,required: true},

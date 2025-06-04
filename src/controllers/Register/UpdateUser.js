@@ -10,11 +10,12 @@ const updateuser=async(req,res)=>{
 
         const {id}=req.params;
         const{
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
             Name,
-            Dob,
+            DateOfBirth,
             MobileNo,
             SameAsWhatsapp,
             Whatsapp,
@@ -33,11 +34,12 @@ const updateuser=async(req,res)=>{
         const updateuser=await Register.findByIdAndUpdate(
             id,
             {
+            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
             Name,
-            Dob,
+            DateOfBirth,
             MobileNo,
             SameAsWhatsapp,
             Whatsapp:SameAsWhatsapp ? MobileNo : Whatsapp,
