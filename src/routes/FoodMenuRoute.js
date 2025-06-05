@@ -1,9 +1,9 @@
 import express from "express";
 import protect from "../utils/authMiddleware.js"
-import createMenu from "../controllers/FoodMenu/CreateMenu.js";
-import updateMenu from "../controllers/FoodMenu/UpdateItem.js";
-import getMenu from "../controllers/FoodMenu/GetAllData.js";
-import deleteMenu from "../controllers/FoodMenu/DeleteMenu.js";
+import createMenu from "../controllers/food&Kitchen/kitchenMenu/CreateMenu.js";
+import updateMenu from "../controllers/food&Kitchen/kitchenMenu/UpdateItem.js";
+import getMenu from "../controllers/food&Kitchen/kitchenMenu/GetAllData.js";
+import deleteMenu from "../controllers/food&Kitchen/kitchenMenu/DeleteMenu.js";
 
 
 

@@ -25,9 +25,9 @@ export const updateAchievement = (req, res) => {
     try {
       if (!req.user || !["Admin", "Warden"].includes(req.user.role)) {
   return res.status(403).json({ error: "Access denied." });
+      }
       const achievement = await Achievement.findById(id);
-      
-}
+
 
       if (!achievement) return res.status(404).json({ error: "Achievement not found" });
 

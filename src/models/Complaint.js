@@ -38,7 +38,7 @@ const complaintSchema = new Schema(
       default: "pending",
       trim: true,
     },
-    branch: {
+    branchName: {
       type: String,
       required: true,
       enum: allowedBranches,

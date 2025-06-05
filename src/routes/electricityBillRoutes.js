@@ -1,8 +1,8 @@
 import express from "express";
-import addBill from "../controllers/electricitybill/ebillController.js";
-import updateBill from "../controllers/electricitybill/updateBills.js";
-import deleteBill from "../controllers/electricitybill/deleteBills.js";
-import getAllBills from "../controllers/electricitybill/getAllBills.js";
+import addBill from "../controllers/finance&Utilities/payementManagement/electricitybill/ebillController.js";
+import updateBill from "../controllers/finance&Utilities/payementManagement/electricitybill/updateBills.js";
+import deleteBill from "../controllers/finance&Utilities/payementManagement/electricitybill/deleteBills.js";
+import getAllBills from "../controllers/finance&Utilities/payementManagement/electricitybill/getAllBills.js";
 import protect from "../utils/authMiddleware.js";
 
 const billrouter = express.Router();
