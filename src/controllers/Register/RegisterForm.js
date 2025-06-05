@@ -29,6 +29,7 @@ const register=async(req,res)=>{
 
     
         const exisitinguser= await Register.findOne({
+            branchName,
             $or:[{MobileNo},{AddharNumber}],
         });
         
