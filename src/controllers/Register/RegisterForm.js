@@ -1,13 +1,14 @@
 import Register from "../../models/Register.js";
 import User from "../../models/User.js";
-const register=async(req,res)=>{
-    try{
+import sendWhatsappMessage from "../../utils/whatsapp.js";
+const register = async (req, res) => {
+    try {
 
         if (req.user.role !== "Admin") {
-        return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
+            return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
         }
 
-        const{
+        const {
             branchName,
             DateOfJoining,
             RoomNo,
@@ -25,33 +26,33 @@ const register=async(req,res)=>{
             BedType,
             Parking,
             vechileNo,
-        }=req.body;
+        } = req.body;
 
-    
-        const exisitinguser= await Register.findOne({
+
+        const exisitinguser = await Register.findOne({
             branchName,
-            $or:[{MobileNo},{AddharNumber}],
+            $or: [{ MobileNo }, { AddharNumber }],
         });
-        
-        if(exisitinguser){
-            const errorfield=exisitinguser.MobileNo==MobileNo ? "PhoneNumber":
-            exisitinguser.AddharNumber==AddharNumber ? "AadharNumber" : "UnknownField";
+
+        if (exisitinguser) {
+            const errorfield = exisitinguser.MobileNo == MobileNo ? "PhoneNumber" :
+                exisitinguser.AddharNumber == AddharNumber ? "AadharNumber" : "UnknownField";
             return res
-            .status(400)
-            .json({success:false,message:`${errorfield} is already registered.`});
+                .status(400)
+                .json({ success: false, message: `${errorfield} is already registered.` });
 
         }
 
-        const newuser= new Register({
+        const newuser = new Register({
             branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
             Name,
-            DateOfBirth:new Date( DateOfBirth.split('-').reverse().join('-')),
+            DateOfBirth: new Date(DateOfBirth.split('-').reverse().join('-')),
             MobileNo,
             SameAsWhatsapp,
-            Whatsapp:SameAsWhatsapp ? MobileNo : Whatsapp,
+            Whatsapp: SameAsWhatsapp ? MobileNo : Whatsapp,
             Email,
             PermanentAddress,
             AddharNumber,
@@ -60,17 +61,23 @@ const register=async(req,res)=>{
             BedType,
             Parking,
             vechileNo,
-           
-            
+
+
         });
         await newuser.save();
-        res.status(200).json({success:true,message:`User Registered Successfully`});
-  
+        // Send WhatsApp message (don't block registration if it fails)
+        sendWhatsappMessage(
+            SameAsWhatsapp ? MobileNo : Whatsapp,
+            Name,
+            RoomNo
+        );
+        res.status(200).json({ success: true, message: `User Registered Successfully` });
+
     }
     catch (error) {
-    console.error("Error in Registering:", error);
-    res.status(500).json({ success: false, error: "Internal Server Error" });
-  }
+        console.error("Error in Registering:", error);
+        res.status(500).json({ success: false, error: "Internal Server Error" });
+    }
 };
 
 export default register;
