@@ -1,9 +1,9 @@
 import express from "express";
 import protect from "../utils/authMiddleware.js";
-import createemployee from "../controllers/employee/createemployee.js";
-import updateEmployee from "../controllers/employee/updateEmployee.js";
-import deleteEmployee from "../controllers/employee/deleteEmployee.js";
-import getAllEmployees from "../controllers/employee/getAllEmployees.js";
+import createemployee from "../controllers/User&Roles/createemployee.js";
+import updateEmployee from "../controllers/User&Roles/updateEmployee.js";
+import deleteEmployee from "../controllers/User&Roles/deleteEmployee.js";
+import getAllEmployees from "../controllers/User&Roles/getAllEmployees.js";
 
 const employeeRouter = express.Router();
 employeeRouter.use(protect);
