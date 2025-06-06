@@ -3,9 +3,19 @@ import Room from "../../models/room.js";
 const updateRoom = async (req, res) => {
   try {
     const { id } = req.params;
-    const updatedRoomData = req.body;
+    const { RoomNo, branchName } = req.body;
 
-    const updatedRoom = await Room.findByIdAndUpdate(id, updatedRoomData, { new: true });
+    const duplicateRoom = await Room.findOne({
+      _id: { $ne: id }, 
+      RoomNo,
+      branchName,
+    });
+
+    if (duplicateRoom) {
+      return res.status(400).json({ success: false, message: "Room number already exists in this branch." });
+    }
+
+    const updatedRoom = await Room.findByIdAndUpdate(id, req.body, { new: true });
 
     if (!updatedRoom) {
       return res.status(404).json({ success: false, message: "Room not found" });

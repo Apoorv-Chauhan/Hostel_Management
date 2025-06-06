@@ -23,7 +23,7 @@ const createRoomsRent= async(req,res)=>{
     Mode
 }=req.body;
 
-const existuser=await roomRent.findOne({
+const existuser=await roomRent.findOne({branchName,
     $and:[{ResidentName},{RoomNo}]
 });
 
