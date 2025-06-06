@@ -3,43 +3,64 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const updateElectricityBillById = async (req, res) => {
   try {
-    if (req.user.role !== "Admin") {
-      return res.status(403).json({
-        success: false,
-        message: "Access Denied: Admins Only",
-      });
-    }
-
+    const { role, branchName } = req.user;
     const { id } = req.params;
     const updateData = req.body;
 
-    if (!id) {
-      return res.status(400).json({ success: false, message: "Electricity bill ID is required." });
+    // Allow only Admin and Warden
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Only Admins and Wardens can update electricity bills",
+      });
     }
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ success: false, message: "Invalid electricity bill ID format." });
+    // ID validation
+    if (!id || !mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid electricity bill ID format.",
+      });
     }
 
+    // Empty update check
     if (!updateData || Object.keys(updateData).length === 0) {
-      return res.status(400).json({ success: false, message: "No fields provided to update." });
+      return res.status(400).json({
+        success: false,
+        message: "No fields provided to update.",
+      });
     }
 
+    // Find the bill
     const existingBill = await ElectricityBill.findById(id);
     if (!existingBill) {
-      return res.status(404).json({ success: false, message: "Electricity bill not found." });
+      return res.status(404).json({
+        success: false,
+        message: "Electricity bill not found.",
+      });
     }
 
-    
-    const isDifferent = Object.entries(updateData).some(([key, value]) => {
+    // Restrict Warden from updating other branches
+    if (role === "Warden" && existingBill.branchName !== branchName) {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Cannot update bills from other branches",
+      });
+    }
 
+    // Check if anything actually changed
+    const isDifferent = Object.entries(updateData).some(([key, value]) => {
       return String(existingBill[key]) !== String(value);
     });
 
     if (!isDifferent) {
-      return res.status(400).json({ success: false, message: "No changes detected in update data." });
+      return res.status(400).json({
+        success: false,
+        message: "No changes detected in update data.",
+      });
     }
 
+    // Perform update
     const updatedBill = await ElectricityBill.findByIdAndUpdate(id, updateData, {
       new: true,
       runValidators: true,
@@ -52,7 +73,10 @@ const updateElectricityBillById = async (req, res) => {
     });
   } catch (error) {
     console.error("Error updating electricity bill:", error);
-    res.status(500).json({ success: false, message: "Server error." });
+    res.status(500).json({
+      success: false,
+      message: "Server error.",
+    });
   }
 };
 

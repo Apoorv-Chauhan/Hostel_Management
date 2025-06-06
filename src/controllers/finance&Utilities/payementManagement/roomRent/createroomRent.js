@@ -1,59 +1,95 @@
 import roomRent from "../../../../models/roomRent.js";
 
+const createRoomsRent = async (req, res) => {
+  try {
+    const { role, branchName } = req.user;
 
-const createRoomsRent= async(req,res)=>{
-    try{
-
-    if(req.user.role!=="Admin"){
-    return res.status(403).json({success:false,message:"Authorization requied,Admin only  Acess"});
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins and Wardens Only",
+      });
     }
-    const{
-    branchName,
-    ResidentName,
-    RoomNo,
-    Registrationfee,
-    RoomDeposit,
-    RoomRent,
-    EBDeposit,
-    Total,
-    Advance,
-    Balance,
-    Status,
-    PaymentMethod,
-    Mode
-}=req.body;
 
-const existuser=await roomRent.findOne({
-    $and:[{ResidentName},{RoomNo}]
-});
+    const {
+      ResidentName,
+      RoomNo,
+      Registrationfee,
+      RoomDeposit,
+      RoomRent,
+      EBDeposit,
+      Total,
+      Advance,
+      Balance,
+      Status,
+      PaymentMethod,
+      Mode,
+    } = req.body;
 
-
-if(existuser){
-    return res.status(403).json({success:false,message:"User already exist"});
-}
-
-const data=new roomRent({
-    branchName,
-     ResidentName,
-    RoomNo,
-    Registrationfee,
-    RoomDeposit,
-    RoomRent,
-    EBDeposit,
-    Total,
-    Advance,
-    Balance,
-    Status,
-    PaymentMethod,
-    Mode:PaymentMethod==="offline"?"cash":Mode
-});
-await data.save();
-res.status(200).json({success:true,message:"Successfully Room Rent Created"});
-
+    // Validate required fields (you can add more if needed)
+    if (
+      !ResidentName ||
+      !RoomNo ||
+      Registrationfee == null ||
+      RoomDeposit == null ||
+      RoomRent == null ||
+      EBDeposit == null ||
+      Total == null ||
+      Advance == null ||
+      Balance == null ||
+      !Status ||
+      !PaymentMethod
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "All required fields must be provided.",
+      });
     }
-    catch(error){
-        console.log(error);
-        res.status(500).json({success:false,message:"Internal Server Errror"});
+
+    
+    const existUser = await roomRent.findOne({
+      branchName,
+      ResidentName,
+      RoomNo,
+    });
+
+    if (existUser) {
+      return res.status(403).json({
+        success: false,
+        message: "User already exists for this room and branch.",
+      });
     }
-}
+
+    const data = new roomRent({
+      branchName,   // assigned from req.user.branchName
+      ResidentName,
+      RoomNo,
+      Registrationfee,
+      RoomDeposit,
+      RoomRent,
+      EBDeposit,
+      Total,
+      Advance,
+      Balance,
+      Status,
+      PaymentMethod,
+      Mode: PaymentMethod === "offline" ? "cash" : Mode,
+    });
+
+    await data.save();
+
+    res.status(201).json({
+      success: true,
+      message: "Room Rent created successfully.",
+      data,
+    });
+  } catch (error) {
+    console.error("Error creating room rent:", error);
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 export default createRoomsRent;
