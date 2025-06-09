@@ -1,11 +1,14 @@
 import express from "express";
-import { getStaffAttendanceWithUsers } from "../controllers/staffAttendance/staffAttendanceController.js";
+
+import getAllStaffAttendance from "../controllers/staffAttendance/staffAttendanceController.js";
+import updateStaffAttendance from "../controllers/staffAttendance/updateStaffAttendance.js";
+
 import protect from "../utils/authMiddleware.js";
-import { updateStaffAttendance } from "../controllers/staffAttendance/updateStaffAttendance.js";
 
 const staffAttendancerouter = express.Router();
 
-staffAttendancerouter.get("/staff/attendance", protect, getStaffAttendanceWithUsers);
-staffAttendancerouter.post('/updateStaffAttendance', protect, updateStaffAttendance);
+staffAttendancerouter.get("/staff-attendance", protect, getAllStaffAttendance);
+staffAttendancerouter.post("/update-staff-attendance", protect, updateStaffAttendance);
+
 
 export default staffAttendancerouter;

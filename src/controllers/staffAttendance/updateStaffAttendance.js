@@ -1,60 +1,75 @@
-import mongoose from "mongoose";
+
 import staffAttendance from "../../models/staffAttendance.js";
-
-export const updateStaffAttendance = async (req, res) => {
-  // Role check
-  if (req.user.role !== "Admin" && req.user.role !== "Warden") {
-    return res.status(403).json({
-      success: false,
-      message: "Access Denied: Admins and Wardens Only"
-    });
-  }
-
+import User from "../../models/User.js";
+const updateStaffAttendance = async (req, res) => {
   try {
-    const { id } = req.params; // attendance record ID
-    const { present } = req.body;
+    const { attendanceList } = req.body;
 
-    // Validate 'id' format
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid attendance record ID."
+    if (!Array.isArray(attendanceList) || attendanceList.length === 0) {
+      return res.status(400).json({ message: "Invalid attendance list" });
+    }
+
+    const { role, branchName } = req.user;
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({ message: "Access Denied" });
+    }
+
+    const today = new Date();
+    const startOfDay = new Date(today.setHours(0, 0, 0, 0));
+
+    // Find or create document for today
+    let attendanceDoc = await staffAttendance.findOne({
+      date: startOfDay,
+      branchName: branchName
+    });
+
+    if (!attendanceDoc) {
+      attendanceDoc = new staffAttendance({
+        date: startOfDay,
+        branchName: branchName,
+        attendance: []
       });
     }
 
-    // Validate 'present' field is boolean
-    if (typeof present !== "boolean") {
-      return res.status(400).json({
-        success: false,
-        message: "'present' field must be a boolean."
-      });
+    for (const entry of attendanceList) {
+      const userId = entry.id || entry.userId;
+      const present = entry.present;
+
+      const user = await User.findById(userId);
+      if (!user || user.branchName !== branchName) continue;
+
+      const index = attendanceDoc.attendance.findIndex(a => a.uid.toString() === userId);
+      const userObj = {
+        uid: user._id,
+        staffName: user.staffName,
+        role: user.role,
+        shift: user.shift,
+        present: present
+      };
+
+      if (index >= 0) {
+        // Update existing
+        attendanceDoc.attendance[index] = userObj;
+      } else {
+        // Push new
+        attendanceDoc.attendance.push(userObj);
+      }
     }
 
-    // Find and update attendance record by ID
-    const updatedRecord = await staffAttendance.findByIdAndUpdate(
-      id,
-      { present },
-      { new: true }
-    );
-
-    if (!updatedRecord) {
-      return res.status(404).json({
-        success: false,
-        message: "Attendance record not found."
-      });
-    }
+    await attendanceDoc.save();
 
     res.status(200).json({
-      success: true,
-      message: "Attendance updated successfully.",
-      updatedRecord
+      message: "Staff attendance updated successfully",
+      updatedEntries: attendanceDoc.attendance
     });
 
   } catch (error) {
-    console.error("Error updating attendance:", error);
-    res.status(500).json({
-      success: false,
-      message: "Server error."
-    });
+    console.error("Error updating staff attendance:", error);
+    res.status(500).json({ message: "Internal Server Error", error });
   }
 };
+
+export default updateStaffAttendance;
+
+
+    
