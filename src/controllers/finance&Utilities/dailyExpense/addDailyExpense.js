@@ -2,32 +2,32 @@ import { DailyExpense } from "../../../models/DailyExpense.js";
 
 const addDailyExpense = async (req, res) => {
   try {
-    // DailyExpense data
-    const { date, work, amount, status, branch } = req.body;
+    // Extract role and branch from logged-in user
+    const { role, branchName } = req.user;
 
-    // check role
-    if (req.user.role !== "Admin") {
+    // Allow only Admins and Wardens
+    if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({
-        success: "false",
-        message: "only Admin can add Daily Expense",
+        success: false,
+        message: "Access Denied: Admins and Wardens Only",
       });
     }
 
-    // validation
-    if (
-      !date.trim() ||
-      !work.trim() ||
-      !amount ||
-      !status.trim() ||
-      !branch.trim()
-    ) {
-      return res
-        .status(400)
-        .json({ status: false, message: "Please fill all fields" });
+    // DailyExpense data from request body
+    const { date, work, amount, status } = req.body;
+
+    // Validation
+    if (!date?.trim() || !work?.trim() || !amount || !status?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Please fill all fields",
+      });
     }
 
-    // add DailyExpense
+    // Use branchName from user data if not provided in body
+    const branch = branchName;
 
+    // Add DailyExpense
     const result = await DailyExpense.create({
       date,
       work,
@@ -37,9 +37,10 @@ const addDailyExpense = async (req, res) => {
     });
 
     if (!result) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Daily Expense not added" });
+      return res.status(400).json({
+        success: false,
+        message: "Daily Expense not added",
+      });
     }
 
     res.status(200).json({
