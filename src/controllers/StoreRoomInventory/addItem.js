@@ -3,6 +3,7 @@ import { StoreRoomHistory } from "../../models/StoreRoomHistory.js";
 
 const addItem = async (req, res) => {
   try {
+    const { branchName } = req.user;
     if (
       req.user.role.toLowerCase().trim() !== "admin" &&
       req.user.role.toLowerCase().trim() !== "storeman"
@@ -13,9 +14,9 @@ const addItem = async (req, res) => {
       });
     }
 
-    const { date, itemName, used, branch } = req.body;
+    const { date, itemName, used } = req.body;
 
-    if (!date?.trim() || !itemName?.trim() || !used || !branch?.trim()) {
+    if (!date?.trim() || !itemName?.trim() || !used || !branchName?.trim()) {
       return res.status(400).json({
         success: false,
         message: "Please fill all the required fields",
@@ -48,7 +49,7 @@ const addItem = async (req, res) => {
       quantity: totalQuantity,
       used,
       balance,
-      branchName: branch,
+      branchName: branchName,
     });
 
     if (!result) {
