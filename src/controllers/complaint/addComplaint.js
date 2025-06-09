@@ -2,19 +2,18 @@ import { Complaint } from "../../models/Complaint.js";
 
 const addComplaint = async (req, res) => {
   try {
-    // check role
-    if (
-      req.user.role.toLowerCase().trim() !== "admin" &&
-      req.user.role.toLowerCase().trim() !== "warden"
-    ) {
-      return res.status(403).json({
-        success: "false",
-        message: "only Admin and Warden can raise a complaint",
-      });
+    const { role, branchName } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Admins and Wardens Only",
+        });
     }
 
-    const { floor, room_no, date, issue, issue_description, branchName } =
-      req.body;
+    const { floor, room_no, date, issue, issue_description } = req.body;
 
     if (
       !floor ||

@@ -2,14 +2,15 @@ import { Complaint } from "../../models/Complaint.js";
 
 const changeComplaintStatus = async (req, res) => {
   try {
-    if (
-      req.user.role.toLowerCase().trim() !== "admin" &&
-      req.user.role.toLowerCase().trim() !== "warden"
-    ) {
-      return res.status(403).json({
-        success: false,
-        message: "Only Admin and Warden can change complaint status",
-      });
+    const { role, branchName } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Admins and Wardens Only",
+        });
     }
 
     const { id } = req.params;
@@ -53,6 +54,18 @@ const changeComplaintStatus = async (req, res) => {
       return res
         .status(404)
         .json({ success: false, message: "Complaint not found" });
+    }
+
+    if (
+      role.toLowerCase() === "warden" &&
+      complaint.branchName !== branchName
+    ) {
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Cannot modify other branch complaints",
+        });
     }
 
     res.status(200).json({

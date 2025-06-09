@@ -36,6 +36,10 @@ export const addAchievement = (req, res) => {
       return res.status(400).json({ error: "All fields are required." });
     }
 
+      if (req.user.role === "Warden" && req.user.branchName !== branch) {
+      return res.status(403).json({ error: "Wardens can only add achievements for their own branch." });
+    }
+    
     try {
       const achievement = new Achievement({
         date,

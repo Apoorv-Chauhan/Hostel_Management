@@ -2,14 +2,15 @@ import { Complaint } from "../../models/Complaint.js";
 
 const deleteComplaint = async (req, res) => {
   try {
-    if (
-      req.user.role.toLowerCase().trim() !== "admin" &&
-      req.user.role.toLowerCase().trim() !== "warden"
-    ) {
-      return res.status(403).json({
-        success: false,
-        message: "Only Admin and Warden can delete a complaint",
-      });
+    const { role, branchName } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Admins and Wardens Only",
+        });
     }
 
     const { id } = req.params;
@@ -22,11 +23,17 @@ const deleteComplaint = async (req, res) => {
 
     const deletedComplaint = await Complaint.findByIdAndDelete(id);
 
-    if (!deletedComplaint) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Complaint not found" });
+    if (
+      role.toLowerCase() === "warden" &&
+      deletedComplaint.branchName !== branchName
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Cannot delete complaint from another branch",
+      });
     }
+
+    await Complaint.findByIdAndDelete(id);
 
     res.status(200).json({
       success: true,
