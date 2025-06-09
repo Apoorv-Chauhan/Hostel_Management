@@ -11,6 +11,7 @@ const createRoomsRent = async (req, res) => {
       });
     }
 
+
     const {
       ResidentName,
       RoomNo,

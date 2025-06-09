@@ -2,11 +2,13 @@ import Room from "../../models/room.js";
 
 const createRoom = async (req, res) => {
   try {
-    if (req.user.role !== "Admin"){
-      return res.status(403).json({success: false, message: "Access Denied: Admins Only." });
+    
+    const { role, branchName } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
     }
     const {
-      branchName,
       Floor,
       RoomType,
       RoomNo,
@@ -21,7 +23,7 @@ const createRoom = async (req, res) => {
     }
 
     //  already exist Room No
-    const existingRoom = await Room.findOne({ RoomNo });
+    const existingRoom = await Room.findOne({ RoomNo,branchName});
     if (existingRoom) {
       return res.status(400).json({ success: false, message: "Room number already exists." });
     }

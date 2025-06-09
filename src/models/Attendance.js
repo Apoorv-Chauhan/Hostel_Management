@@ -8,6 +8,7 @@ const allowedBranches = [
 ];
 
 const attendanceSchema = new mongoose.Schema({
+
   date: { type: Date, required: true },
   branchName: {
     type: String,

@@ -4,6 +4,7 @@ const getalluserRent = async (req, res) => {
   try {
     const { role, branchName } = req.user;
 
+
     let users = [];
 
     if (role === "Warden") {

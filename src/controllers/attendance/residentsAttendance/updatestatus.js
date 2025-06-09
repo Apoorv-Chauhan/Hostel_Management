@@ -16,8 +16,18 @@ const markAttendanceAndGetSummary = async (req, res) => {
       return res.status(403).json({ message: "Access Denied" });
     }
 
-    const today = new Date();
-    const startOfDay = new Date(today.setHours(0, 0, 0, 0));
+    const now = new Date();
+    const istDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+
+    const year = istDate.getFullYear();
+    const month = String(istDate.getMonth() + 1).padStart(2, "0");
+    const day = String(istDate.getDate()).padStart(2, "0");
+
+    const startOfDay = `${year}-${month}-${day}`; // "2025-06-06"
+
+
+
+
 
     const attendanceEntries = [];
 
