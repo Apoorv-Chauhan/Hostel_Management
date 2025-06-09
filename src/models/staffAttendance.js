@@ -7,6 +7,7 @@ const allowedBranches = [
   "Womens Hostel"
 ];
 
+
 const staffAttendanceSchema = new mongoose.Schema({
   date: {
     type: Date,

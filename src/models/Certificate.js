@@ -1,5 +1,12 @@
 import { Schema, model } from "mongoose";
 
+const allowedBranches = [
+  "IOB Men's Hostel",
+  "Rameswaram Men's Hostel",
+  "New Men's Hostel",
+  "Womens Hostel"
+];
+
 const certificateSchema = new Schema(
   {
     certificate_name: {
@@ -15,6 +22,7 @@ const certificateSchema = new Schema(
     branch: {
       type: String,
       required: true,
+      enum: allowedBranches,
       trim: true,
     },
     remainder_date: {

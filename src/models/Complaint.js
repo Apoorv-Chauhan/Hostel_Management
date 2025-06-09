@@ -1,5 +1,12 @@
 import { Schema, model } from "mongoose";
 
+const allowedBranches = [
+  "IOB Men's Hostel",
+  "Rameswaram Men's Hostel",
+  "New Men's Hostel",
+  "Womens Hostel"
+];
+
 const complaintSchema = new Schema(
   {
     floor: {
@@ -34,13 +41,7 @@ const complaintSchema = new Schema(
     branchName: {
       type: String,
       required: true,
-      enum: [
-        "IOB Men's Hostel",
-        "Rameswaram Men's Hostel",
-        "New Men's Hostel",
-        "Womens Hostel",
-        "Common"
-      ],
+      enum: allowedBranches,
       trim: true,
     },
   },
@@ -50,3 +51,4 @@ const complaintSchema = new Schema(
 );
 
 export const Complaint = model("complaint", complaintSchema);
+

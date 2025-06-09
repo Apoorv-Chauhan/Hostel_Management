@@ -19,5 +19,5 @@ const summarySchema = new mongoose.Schema({
   totalVeg: { type: Number, default: 0 },
   totalNonVeg: { type: Number, default: 0 },
 });
-
+summarySchema.index({ branchName: 1, date: 1 }, { unique: true });
 export default mongoose.model('Summary', summarySchema);

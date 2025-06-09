@@ -23,14 +23,20 @@ export const updateAchievement = (req, res) => {
     const { date, name, branch, position } = req.body;
 
     try {
-      if (!req.user || !["Admin", "Warden"].includes(req.user.role)) {
-  return res.status(403).json({ error: "Access denied." });
-      }
+    const { role, branchName } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
+    }
       const achievement = await Achievement.findById(id);
 
 
       if (!achievement) return res.status(404).json({ error: "Achievement not found" });
 
+      if (role === "Warden" && achievement.branch !== branchName) {
+        return res.status(403).json({ error: "Wardens can only update achievements from their own branch." });
+      }
+      
       // If new photo uploaded, delete old one
       if (req.file) {
         if (achievement.photo && fs.existsSync(achievement.photo)) {

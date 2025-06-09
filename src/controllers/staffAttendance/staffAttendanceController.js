@@ -1,8 +1,8 @@
-// import User from "../../../models/User.js";
 import User from "../../models/User.js";
 const getAllStaffDataForAttendance = async (req, res) => {
   if (req.user.role !== "Admin" && req.user.role !== "Warden") {
     return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
+
   }
 
   try {

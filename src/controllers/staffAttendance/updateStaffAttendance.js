@@ -70,3 +70,6 @@ const updateStaffAttendance = async (req, res) => {
 };
 
 export default updateStaffAttendance;
+
+
+    

@@ -1,9 +1,9 @@
 import express from "express";
 import protect from "../utils/authMiddleware.js"
-import createRoomsRent from "../controllers/payemetManagement/createroomRent.js";
-import getalluserRent from "../controllers/payemetManagement/getallRoomRent.js";
-import updateRoomsRent from "../controllers/payemetManagement/updateRoomRent.js";
-import deleteRoomsRent from "../controllers/payemetManagement/deleteRoomRent.js";
+import createRoomsRent from "../controllers/finance&Utilities/payementManagement/roomRent/createroomRent.js";
+import getalluserRent from "../controllers/finance&Utilities/payementManagement/roomRent/getallRoomRent.js";
+import updateRoomsRent from "../controllers/finance&Utilities/payementManagement/roomRent/updateRoomRent.js";
+import deleteRoomsRent from "../controllers/finance&Utilities/payementManagement/roomRent/deleteRoomRent.js";
 
 const RoomrentRouter = express.Router();
 
