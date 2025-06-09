@@ -3,7 +3,7 @@ import { DailyExpense } from "../../models/DailyExpense.js";
 const addDailyExpense = async (req, res) => {
   try {
     // DailyExpense data
-    const { date, work, amount, status, branch } = req.body;
+    const { date, work, amount, status, branchName } = req.body;
 
     // check role
     if (req.user.role !== "Admin") {
@@ -19,7 +19,7 @@ const addDailyExpense = async (req, res) => {
       !work.trim() ||
       !amount ||
       !status.trim() ||
-      !branch.trim()
+      !branchName.trim()
     ) {
       return res
         .status(400)
@@ -33,7 +33,7 @@ const addDailyExpense = async (req, res) => {
       work,
       amount,
       status,
-      branch,
+      branchName,
     });
 
     if (!result) {

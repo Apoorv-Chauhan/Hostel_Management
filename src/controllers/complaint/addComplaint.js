@@ -13,7 +13,8 @@ const addComplaint = async (req, res) => {
       });
     }
 
-    const { floor, room_no, date, issue, issue_description, branch } = req.body;
+    const { floor, room_no, date, issue, issue_description, branchName } =
+      req.body;
 
     if (
       !floor ||
@@ -21,7 +22,7 @@ const addComplaint = async (req, res) => {
       !date?.trim() ||
       !issue?.trim() ||
       !issue_description?.trim() ||
-      !branch?.trim()
+      !branchName?.trim()
     ) {
       return res
         .status(400)
@@ -34,7 +35,7 @@ const addComplaint = async (req, res) => {
       date,
       issue,
       issue_description,
-      branch,
+      branchName,
     });
 
     if (!result) {
