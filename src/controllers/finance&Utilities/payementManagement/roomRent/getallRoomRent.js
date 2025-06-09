@@ -1,22 +1,44 @@
 import roomRent from "../../../../models/roomRent.js";
 
+const getalluserRent = async (req, res) => {
+  try {
+    const { role, branchName } = req.user;
 
-const getalluserRent=async(req,res)=>{
-    try{
-        const { role, branchName } = req.user;
-        if(role!=="Admin"){
-            return res.status(403).json({success:false,message:"Authorization requied,Admin only  Acess"});
-        }
-  
-        const user=await roomRent.find({branchName});
-        if(user.length==0){
-            return res.status(403).json({success:true,message:"No user Found"});
-        }
-        res.status(200).json({success:true,message:"User Records Retrieved Successfully",dats:user});
+
+    let users = [];
+
+    if (role === "Warden") {
+      // Warden can only see rents for their own branch
+      users = await roomRent.find({ branchName });
+    } else if (role === "Admin") {
+      // Admin can see all
+      users = await roomRent.find();
+    } else {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins and Wardens only",
+      });
     }
-    catch(error){
-        console.log(error);
-        res.status(500).json({success:false,message:"Internal Server Error"});
+
+    if (users.length === 0) {
+      return res.status(404).json({
+        success: true,
+        message: "No user found",
+      });
     }
+
+    res.status(200).json({
+      success: true,
+      message: "User records retrieved successfully",
+      data: users,
+    });
+  } catch (error) {
+    console.error("Error fetching user rents:", error);
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
 };
+
 export default getalluserRent;

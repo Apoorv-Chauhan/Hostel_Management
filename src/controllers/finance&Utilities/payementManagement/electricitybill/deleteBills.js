@@ -3,28 +3,49 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const deleteElectricityBillById = async (req, res) => {
   try {
-    if (req.user.role !== "Admin") {
+    const { role, branchName } = req.user;
+    const { id } = req.params;
+
+    // Allow Admin and Warden
+    if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({
         success: false,
-        message: "Access Denied: Admins Only",
+        message: "Access Denied: Only Admins and Wardens can delete electricity bills",
       });
     }
 
-    const { id } = req.params;
-
     if (!id) {
-      return res.status(400).json({ success: false, message: "Electricity bill ID is required." });
+      return res.status(400).json({
+        success: false,
+        message: "Electricity bill ID is required.",
+      });
     }
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ success: false, message: "Invalid electricity bill ID format." });
+      return res.status(400).json({
+        success: false,
+        message: "Invalid electricity bill ID format.",
+      });
     }
 
-    const deletedBill = await ElectricityBill.findByIdAndDelete(id);
+    const billToDelete = await ElectricityBill.findById(id);
 
-    if (!deletedBill) {
-      return res.status(404).json({ success: false, message: "Electricity bill not found." });
+    if (!billToDelete) {
+      return res.status(404).json({
+        success: false,
+        message: "Electricity bill not found.",
+      });
     }
+
+    // Restrict Warden to their branch bills only
+    if (role === "Warden" && billToDelete.branchName !== branchName) {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Cannot delete bills from other branches",
+      });
+    }
+
+    await ElectricityBill.findByIdAndDelete(id);
 
     res.status(200).json({
       success: true,
@@ -32,7 +53,10 @@ const deleteElectricityBillById = async (req, res) => {
     });
   } catch (error) {
     console.error("Error deleting electricity bill:", error);
-    res.status(500).json({ success: false, message: "Server error." });
+    res.status(500).json({
+      success: false,
+      message: "Server error.",
+    });
   }
 };
 

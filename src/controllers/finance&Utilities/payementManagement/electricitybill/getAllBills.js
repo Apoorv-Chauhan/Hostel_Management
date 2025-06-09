@@ -2,14 +2,21 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const getAllElectricityBills = async (req, res) => {
   try {
-    if (req.user.role !== "Admin" && req.user.role !== "Chef") {
+    const { role, branchName } = req.user;
+
+    // Only Admins and Wardens are allowed
+    if (!["Admin", "Warden"].includes(role)) {
       return res.status(403).json({
         success: false,
-        message: "Access Denied: Admins or Chefs Only",
+        message: "Access Denied: Admins and Wardens Only",
       });
     }
 
-    const bills = await ElectricityBill.find().sort({ SNo: 1 });
+    // Wardens can only see their own branch bills
+    const query = role === "Warden" ? { branchName } : {};
+
+    // Fetch bills sorted by SNo
+    const bills = await ElectricityBill.find(query).sort({ SNo: 1 });
 
     if (!bills.length) {
       return res.status(404).json({
@@ -27,9 +34,10 @@ const getAllElectricityBills = async (req, res) => {
     console.error("Error fetching electricity bills:", error);
     res.status(500).json({
       success: false,
-      message: "Internal server error",
+      message: "Internal Server Error",
     });
   }
 };
 
 export default getAllElectricityBills;
+

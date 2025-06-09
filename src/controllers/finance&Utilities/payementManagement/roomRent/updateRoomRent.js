@@ -1,63 +1,81 @@
+import mongoose from "mongoose";
 import roomRent from "../../../../models/roomRent.js";
 
+const updateRoomsRent = async (req, res) => {
+  try {
+    const { role, branchName } = req.user;
 
-
-const updateRoomsRent= async(req,res)=>{
-    try{
-
-    if(req.user.role!=="Admin"){
-    return res.status(403).json({success:false,message:"Authorization requied,Admin only  Acess"});
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Only Admins and Wardens can update room rents",
+      });
     }
 
+    const { id } = req.params;
+    const updateData = req.body;
 
-    const {id} =req.params;
-    const{
-    branchName,
-    ResidentName,
-    RoomNo,
-    Registrationfee,
-    RoomDeposit,
-    RoomRent,
-    EBDeposit,
-    Total,
-    Advance,
-    Balance,
-    Status,
-    PaymentMethod,
-    Mode
-}=req.body;
-
-
-
-const updatedata=await roomRent.findByIdAndUpdate(
-    id,{
-    branchName,
-    ResidentName,
-    RoomNo,
-    Registrationfee,
-    RoomDeposit,
-    RoomRent,
-    EBDeposit,
-    Total,
-    Advance,
-    Balance,
-    Status,
-    PaymentMethod,
-    Mode:PaymentMethod==="offline"?"cash":Mode
-},
-
-{ new:true, runValidators:true }
-);
-
-if(!updatedata){return res.status(404).json({success:false,message:"User Record Not Found"});
-}
-
-res.status(200).json({success:true,message:"Successfully Updated User Data"});
-
+    if (!id) {
+      return res.status(400).json({ success: false, message: "Room rent ID is required." });
     }
-    catch(error){
-        console.log(error);
-        res.status(500).json({success:false,message:"Internal Server Errror"});
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: "Invalid room rent ID format." });
     }
-}
+
+    if (!updateData || Object.keys(updateData).length === 0) {
+      return res.status(400).json({ success: false, message: "No fields provided to update." });
+    }
+
+    // Find existing record
+    const existingRecord = await roomRent.findById(id);
+    if (!existingRecord) {
+      return res.status(404).json({ success: false, message: "Room rent record not found." });
+    }
+
+    // Warden branch restriction
+    if (role === "Warden" && existingRecord.branchName !== branchName) {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Cannot update room rents from other branches",
+      });
+    }
+
+    // Remove branchName from updateData to prevent branch changes
+    if ("branchName" in updateData) {
+      delete updateData.branchName;
+    }
+
+    // Set Mode based on PaymentMethod if provided
+    if (updateData.PaymentMethod) {
+      updateData.Mode = updateData.PaymentMethod === "offline" ? "cash" : updateData.Mode;
+    }
+
+    // Check if any update fields differ from existing data
+    const isDifferent = Object.entries(updateData).some(
+      ([key, value]) => String(existingRecord[key]) !== String(value)
+    );
+    if (!isDifferent) {
+      return res.status(400).json({
+        success: false,
+        message: "No changes detected in update data.",
+      });
+    }
+
+    const updatedRecord = await roomRent.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Successfully updated room rent data",
+      data: updatedRecord,
+    });
+  } catch (error) {
+    console.error("Error updating room rent:", error);
+    res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
 export default updateRoomsRent;
