@@ -28,7 +28,6 @@ import RoomrentRouter from "./src/routes/roomRentRoutes.js";
 
 import staffAttendancerouter from "./src/routes/staffAttendanceRoutes.js";
 
-import staffAttendancerouter from "./src/routes/staffAttendanceRoutes.js";
 import { storeRoomInventoryRoutes } from "./src/routes/storeRoomInventoryRoutes.js";
 import { storeRoomExpenseRoutes } from "./src/routes/storeRoomExpenseRoutes.js";
 
@@ -72,8 +71,6 @@ app.use("/api/v1/complaint", complaintRoutes);
 app.use("/api/v1/payroll", payrollRoutes);
 app.use("/api/v1/daily_expense", dailyExpenseRoutes);
 app.use("/api/v1/dashboard", dashRouter);
-
-app.use("/api/staffAttendance/v1", staffAttendancerouter);
 
 app.use("/api/payement/v1/", RoomrentRouter);
 app.use("/api/staffAttendance/v1", staffAttendancerouter);
