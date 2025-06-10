@@ -5,12 +5,10 @@ const addComplaint = async (req, res) => {
     const { role, branchName } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: "Access Denied: Admins and Wardens Only",
-        });
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied: Admins and Wardens Only",
+      });
     }
 
     const { floor, room_no, date, issue, issue_description } = req.body;

@@ -56,18 +56,6 @@ const changeComplaintStatus = async (req, res) => {
         .json({ success: false, message: "Complaint not found" });
     }
 
-    if (
-      role.toLowerCase() === "warden" &&
-      complaint.branchName !== branchName
-    ) {
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: "Access Denied: Cannot modify other branch complaints",
-        });
-    }
-
     res.status(200).json({
       success: true,
       message: "Complaint status updated successfully",
