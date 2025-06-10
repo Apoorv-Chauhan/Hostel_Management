@@ -2,18 +2,22 @@ import { Complaint } from "../../models/Complaint.js";
 
 const getAllComplaints = async (req, res) => {
   try {
-     const { role, branchName } = req.user;
+     const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
     }
-
+    let branchName;
     let result = [];
-    if (role === "Warden") {
-      result = await Complaint.find({ branchName });
-    } else {
-      result = await Complaint.find({});
+    if(role==="Admin"){
+       branchName=req.body;
+       result = await Complaint.find({});
     }
+    else{
+      branchName=req.user.branchName;
+      result = await Complaint.find({ branchName });
+    }
+
 
    
     if (!result || result.length === 0) {

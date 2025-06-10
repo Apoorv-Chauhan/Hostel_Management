@@ -4,7 +4,7 @@ const updateDailyExpense = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = req.body;
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     // Role check
     if (role !== "Admin" && role !== "Warden") {
@@ -14,6 +14,15 @@ const updateDailyExpense = async (req, res) => {
       });
     }
 
+    
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
+    
     // ID validation
     if (!id) {
       return res.status(400).json({

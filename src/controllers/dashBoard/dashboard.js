@@ -6,12 +6,18 @@ import Summary from "../../models/summary.js";
 
 const getDashboard = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     if (role !== "Admin" ) {
       return res.status(403).json({ success: false, message: "Authorization required, Admin or Warden only." });
     }
-
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
     
     const roomSummary = await getRoomSummary(branchName);
 

@@ -1,4 +1,4 @@
-import User from "../../models/User.js";
+import User from "../../../models/User.js";
 const getAllStaffDataForAttendance = async (req, res) => {
   if (req.user.role !== "Admin" && req.user.role !== "Warden") {
     return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
@@ -6,7 +6,13 @@ const getAllStaffDataForAttendance = async (req, res) => {
   }
 
   try {
-    const branch = req.user.branchName;
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
 
     const staffList = await User.find({ branchName: branch });
 

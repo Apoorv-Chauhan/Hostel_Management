@@ -10,10 +10,17 @@ const markAttendanceAndGetSummary = async (req, res) => {
       return res.status(400).json({ message: "Invalid attendance data" });
     }
 
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ message: "Access Denied" });
+    }
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     const now = new Date();

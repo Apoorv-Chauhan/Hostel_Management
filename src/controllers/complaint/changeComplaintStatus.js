@@ -2,12 +2,18 @@ import { Complaint } from "../../models/Complaint.js";
 
 const changeComplaintStatus = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
     }
-
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
 
     const { id } = req.params;
     let { status } = req.body;

@@ -4,10 +4,18 @@ import sendWhatsappMessage from "../../utils/whatsapp.js";
 
 const register = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
+    }
+    let branchName;
+
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     const {
