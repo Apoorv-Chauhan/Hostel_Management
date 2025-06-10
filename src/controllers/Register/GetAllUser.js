@@ -3,17 +3,20 @@ import Register from "../../models/Register.js";
 const getalluser = async (req, res) => {
   console.log(req.user);
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
     }
+     let branchName;
 
     let user = [];
     if (role === "Warden") {
       user = await Register.find({ branchName });
+      branchName=req.user.branchName;
     } else {
       user = await Register.find();
+      branchName=req.body;
     }
 
     if (user.length === 0) {

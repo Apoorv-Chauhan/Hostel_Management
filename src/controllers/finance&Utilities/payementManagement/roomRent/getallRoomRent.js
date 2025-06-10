@@ -2,17 +2,21 @@ import roomRent from "../../../../models/roomRent.js";
 
 const getalluserRent = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
-
-    let users = [];
+    let branchName;
+     let users = [];
 
     if (role === "Warden") {
-      // Warden can only see rents for their own branch
+
+      branchName=req.user.branchName;
       users = await roomRent.find({ branchName });
+      
     } else if (role === "Admin") {
-      // Admin can see all
+  
+      branchName=req.body;
       users = await roomRent.find();
+     
     } else {
       return res.status(403).json({
         success: false,

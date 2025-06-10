@@ -3,7 +3,7 @@ import { DailyExpense } from "../../../models/DailyExpense.js";
 const addDailyExpense = async (req, res) => {
   try {
     // Extract role and branch from logged-in user
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     // Allow only Admins and Wardens
     if (role !== "Admin" && role !== "Warden") {
@@ -11,6 +11,14 @@ const addDailyExpense = async (req, res) => {
         success: false,
         message: "Access Denied: Admins and Wardens Only",
       });
+    }
+
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     // DailyExpense data from request body

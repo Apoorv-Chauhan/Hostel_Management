@@ -2,7 +2,7 @@ import { DailyExpense } from "../../../models/DailyExpense.js";
 
 const getAllDailyExpenses = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
 
     // Check if user is Admin or Warden
     if (role !== "Admin" && role !== "Warden") {
@@ -13,13 +13,16 @@ const getAllDailyExpenses = async (req, res) => {
     }
 
     let expenses = [];
-
-    // Warden sees only their branch expenses
-    if (role === "Warden") {
-      expenses = await DailyExpense.find({ branch: branchName });
-    } else {
-      expenses = await DailyExpense.find();
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body;
+        expenses = await DailyExpense.find();
     }
+    else{
+      branchName=req.user.branchName;
+      expenses = await DailyExpense.find({ branch: branchName });
+    }
+    
 
     if (expenses.length === 0) {
       return res

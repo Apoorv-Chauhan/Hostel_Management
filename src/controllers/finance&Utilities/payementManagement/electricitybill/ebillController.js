@@ -2,13 +2,21 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const addElectricityBill = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role} = req.user;
 
     // Allow only Admins and Wardens
     if (!["Admin", "Warden"].includes(role)) {
       return res.status(403).json({
         message: "Access Denied: Admins and Wardens Only",
       });
+    }
+    let branchName;
+
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     const {

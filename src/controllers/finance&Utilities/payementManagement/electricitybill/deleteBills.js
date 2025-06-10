@@ -3,7 +3,7 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const deleteElectricityBillById = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
     const { id } = req.params;
 
     // Allow Admin and Warden
@@ -13,6 +13,15 @@ const deleteElectricityBillById = async (req, res) => {
         message: "Access Denied: Only Admins and Wardens can delete electricity bills",
       });
     }
+    let branchName;
+
+    if(role==="Admin"){
+       branchName=req.body;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
+
 
     if (!id) {
       return res.status(400).json({

@@ -1,6 +1,5 @@
-
-import staffAttendance from "../../models/staffAttendance.js";
-import User from "../../models/User.js";
+import staffAttendance from "../../../models/staffAttendance.js";
+import User from "../../../models/User.js";
 const updateStaffAttendance = async (req, res) => {
   try {
     const { attendanceList } = req.body;
@@ -9,15 +8,22 @@ const updateStaffAttendance = async (req, res) => {
       return res.status(400).json({ message: "Invalid attendance list" });
     }
 
-    const { role, branchName } = req.user;
+    const { role } = req.user;
     if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({ message: "Access Denied" });
+    }
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     const today = new Date();
     const startOfDay = new Date(today.setHours(0, 0, 0, 0));
 
-    // Find or create document for today
+    
     let attendanceDoc = await staffAttendance.findOne({
       date: startOfDay,
       branchName: branchName
@@ -48,10 +54,10 @@ const updateStaffAttendance = async (req, res) => {
       };
 
       if (index >= 0) {
-        // Update existing
+        
         attendanceDoc.attendance[index] = userObj;
       } else {
-        // Push new
+        
         attendanceDoc.attendance.push(userObj);
       }
     }

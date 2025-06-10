@@ -3,7 +3,7 @@ import ElectricityBill from "../../../../models/ElectricityBill.js";
 
 const updateElectricityBillById = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
     const { id } = req.params;
     const updateData = req.body;
 
@@ -13,6 +13,14 @@ const updateElectricityBillById = async (req, res) => {
         success: false,
         message: "Access Denied: Only Admins and Wardens can update electricity bills",
       });
+    }
+      let branchName;
+
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
     }
 
     // ID validation

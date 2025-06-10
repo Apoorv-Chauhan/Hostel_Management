@@ -3,8 +3,19 @@ import Room from "../../models/room.js";
 const updateRoom = async (req, res) => {
   try {
     const { id } = req.params;
-    const { RoomNo, branchName } = req.body;
+    const { role } = req.user;
+    const { RoomNo } = req.body;
 
+    if (role !== "Admin" && role !== "Warden") {
+      return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
+    }
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
     const duplicateRoom = await Room.findOne({
       _id: { $ne: id }, 
       RoomNo,

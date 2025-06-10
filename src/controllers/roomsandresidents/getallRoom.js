@@ -2,16 +2,21 @@ import Room from "../../models/room.js";
 const getallRoom=async(req,res)=>{
    console.log(req.user);
     try{
-        const { role, branchName } = req.user;
+        const { role } = req.user;
           if (role !== "Admin"&& role!=="Warden") {
         return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
         }
      let user = [];
-    if (role === "Warden") {
-      user = await Room.find({ branchName });
-    } else {
-      user = await Room.find();
+      let branchName;
+    if(role==="Admin"){
+       branchName=req.body;
+       user = await Room.find();
     }
+    else{
+      branchName=req.user.branchName;
+      user = await Room.find({ branchName });
+    }
+   
 
         if(user.length==0){
            return  res.status(404).json({success:false, message:"No User Found "});

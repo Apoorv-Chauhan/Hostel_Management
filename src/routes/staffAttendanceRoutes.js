@@ -1,7 +1,7 @@
 import express from "express";
 
-import getAllStaffAttendance from "../controllers/staffAttendance/staffAttendanceController.js";
-import updateStaffAttendance from "../controllers/staffAttendance/updateStaffAttendance.js";
+import getAllStaffAttendance from "../controllers/attendance/staffAttendance/staffAttendanceController.js";
+import updateStaffAttendance from "../controllers/attendance/staffAttendance/updateStaffAttendance.js";
 
 import protect from "../utils/authMiddleware.js";
 

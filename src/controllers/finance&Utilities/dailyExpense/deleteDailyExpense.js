@@ -2,7 +2,14 @@ import { DailyExpense } from "../../../models/DailyExpense.js";
 
 const deleteDailyExpense = async (req, res) => {
   try {
-    const { role, branchName } = req.user;
+    const { role } = req.user;
+     let branchName;
+    if(role==="Admin"){
+       branchName=req.body;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
     const { id } = req.params;
 
     // Validate ID

@@ -70,10 +70,11 @@ app.use("/api/v1/certificate", certificateRoutes);
 app.use("/api/v1/complaint", complaintRoutes);
 app.use("/api/v1/payroll", payrollRoutes);
 app.use("/api/v1/daily_expense", dailyExpenseRoutes);
-app.use("/api/v1/dashboard", dashRouter);
+app.use("/api/v1/dashboard",dashRouter);
+app.use("/api/payement/v1",RoomrentRouter);
+app.use("/api/staffAttendance/v1",staffAttendancerouter);
 
-app.use("/api/payement/v1/", RoomrentRouter);
-app.use("/api/staffAttendance/v1", staffAttendancerouter);
+
 
 app.use("/api/v1/store_room_expense", storeRoomExpenseRoutes);
 app.use("/api/v1/store_room_inventory", storeRoomInventoryRoutes);

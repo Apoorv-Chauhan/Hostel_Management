@@ -8,21 +8,27 @@ const getAllRoomDataWithUsers = async (req, res) => {
   }
 
   try {
-    const { role, branchName: userBranch } = req.user;
+    const { role } = req.user;
 
-    // Fetch all rooms (admin sees all, warden will be filtered in loop)
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
     const rooms = await Room.find();
 
     const result = [];
 
     for (const room of rooms) {
-      // Skip rooms not in the warden's branch
+      
       if (role === "Warden" && room.branchName !== userBranch) continue;
 
-      // Fetch users for the specific room AND branch
+     
       const usersInRoom = await Register.find({
         RoomNo: room.RoomNo,
-        branchName: room.branchName, // 🛡️ fix cross-branch user conflict
+        branchName: room.branchName, 
       });
 
       if (usersInRoom.length > 0) {
