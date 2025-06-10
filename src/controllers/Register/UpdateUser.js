@@ -1,16 +1,21 @@
-import { validate } from "uuid";
+
 import Register from "../../models/Register.js";
-import User from "../../models/User.js";
 const updateuser=async(req,res)=>{
     try{
-        
-        if (req.user.role !== "Admin") {
+          const { role } = req.user;
+          if (role !== "Admin"&& role!=="Warden") {
         return res.status(403).json({ success: false, message: "Access Denied: Admins Only" });
         }
 
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
         const {id}=req.params;
         const{
-            branchName,
             DateOfJoining,
             RoomNo,
             BillNo,
@@ -26,7 +31,7 @@ const updateuser=async(req,res)=>{
             RoomType,
             BedType,
             Parking,
-            vechileNo,
+            vehicleNo,
         }=req.body;
 
     
@@ -50,7 +55,7 @@ const updateuser=async(req,res)=>{
             RoomType,
             BedType,
             Parking,
-            vechileNo,
+            vehicleNo,
             },{
                 new:true,
                 runValidators:true

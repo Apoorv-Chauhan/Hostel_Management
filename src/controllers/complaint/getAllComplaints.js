@@ -2,17 +2,33 @@ import { Complaint } from "../../models/Complaint.js";
 
 const getAllComplaints = async (req, res) => {
   try {
-    if (req.user.role.toLowerCase().trim() === "chef") {
-      return res.status(403).json({
-        success: false,
-        message: "Only Admin and Warden can request complaints data",
-      });
+
+     const { role } = req.user;
+
+
+    if (role !== "Admin" && role !== "Warden") {
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Admins and Wardens Only",
+        });
+    }
+    let branchName;
+    let result = [];
+    if(role==="Admin"){
+       branchName=req.body;
+       result = await Complaint.find({});
+    }
+    else{
+      branchName=req.user.branchName;
+      result = await Complaint.find({ branchName });
     }
 
-    const result = await Complaint.find({});
-
     if (!result || result.length === 0) {
-      return res.status(400).json({ success: false, message: "No complaints found" });
+      return res
+        .status(400)
+        .json({ success: false, message: "No complaints found" });
     }
 
     return res.status(200).json({

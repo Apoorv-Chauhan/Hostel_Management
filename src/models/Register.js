@@ -28,7 +28,7 @@ const userschema = new mongoose.Schema({
   RoomType: { type: String, enum: ["AC", "Non-AC"], required: true },
   BedType: { type: String, enum: ["Single", "Upper", "Lower"], required: true },
   Parking: { type: Boolean },
-  vechileNo: { type: String, default: null }
+  vehicleNo: { type: String, default: null }
  
 });
 

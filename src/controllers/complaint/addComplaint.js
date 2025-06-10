@@ -2,14 +2,24 @@ import { Complaint } from "../../models/Complaint.js";
 
 const addComplaint = async (req, res) => {
   try {
-    if (req.user.role.toLowerCase().trim() === "chef") {
+    const { role } = req.user;
+
+    if (role !== "Admin" && role !== "Warden") {
       return res.status(403).json({
         success: false,
-        message: "Only Admin and Warden can raise a complaint",
+        message: "Access Denied: Admins and Wardens Only",
       });
     }
 
-    const { floor, room_no, date, issue, issue_description, branch } = req.body;
+    let branchName;
+    if(role==="Admin"){
+       branchName=req.body.branchName;
+    }
+    else{
+      branchName=req.user.branchName;
+    }
+
+    const { floor, room_no, date, issue, issue_description } = req.body;
 
     if (
       !floor ||
@@ -17,9 +27,11 @@ const addComplaint = async (req, res) => {
       !date?.trim() ||
       !issue?.trim() ||
       !issue_description?.trim() ||
-      !branch?.trim()
+      !branchName?.trim()
     ) {
-      return res.status(400).json({ success: false, message: "Please fill all fields" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Please fill all fields" });
     }
 
     const result = await Complaint.create({
@@ -28,11 +40,13 @@ const addComplaint = async (req, res) => {
       date,
       issue,
       issue_description,
-      branch,
+      branchName,
     });
 
     if (!result) {
-      return res.status(400).json({ success: false, message: "Complaint not added" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Complaint not added" });
     }
 
     res.status(200).json({
