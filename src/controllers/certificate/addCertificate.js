@@ -5,14 +5,14 @@ const addCertificate = async (req, res) => {
     if (req.user.role.toLowerCase().trim() !== "admin") {
       return res.status(403).json({
         success: false,
-        message: "Only Admin can add certificate"
+        message: "Only Admin can add certificate",
       });
     }
 
     const {
       certificate_name,
       certificate_no,
-      branch,
+      branchName,
       remainder_date,
       renewal_date,
     } = req.body;
@@ -20,7 +20,7 @@ const addCertificate = async (req, res) => {
     if (
       !certificate_name?.trim() ||
       !certificate_no?.trim() ||
-      !branch?.trim() ||
+      !branchName?.trim() ||
       !remainder_date?.trim() ||
       !renewal_date?.trim()
     ) {
@@ -42,7 +42,7 @@ const addCertificate = async (req, res) => {
     const result = await Certificate.create({
       certificate_name,
       certificate_no,
-      branch,
+      branchName,
       remainder_date,
       renewal_date,
     });

@@ -5,7 +5,12 @@ const deleteComplaint = async (req, res) => {
     const { role } = req.user;
 
     if (role !== "Admin" && role !== "Warden") {
-      return res.status(403).json({ success: false, message: "Access Denied: Admins and Wardens Only" });
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Access Denied: Admins and Wardens Only",
+        });
     }
     let branchName;
     if(role==="Admin"){
@@ -17,13 +22,17 @@ const deleteComplaint = async (req, res) => {
     const { id } = req.params;
 
     if (!id) {
-      return res.status(400).json({ success: false, message: "Invalid complaint id" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid complaint id" });
     }
 
     const deletedComplaint = await Complaint.findByIdAndDelete(id);
 
-
-       if (role.toLowerCase() === "warden" && deletedComplaint.branchName !== branchName) {
+    if (
+      role.toLowerCase() === "warden" &&
+      deletedComplaint.branchName !== branchName
+    ) {
       return res.status(403).json({
         success: false,
         message: "Access Denied: Cannot delete complaint from another branch",

@@ -4,7 +4,7 @@ const allowedBranches = [
   "IOB Men's Hostel",
   "Rameswaram Men's Hostel",
   "New Men's Hostel",
-  "Womens Hostel"
+  "Womens Hostel",
 ];
 
 const complaintSchema = new Schema(
@@ -35,7 +35,8 @@ const complaintSchema = new Schema(
     },
     status: {
       type: String,
-      default: "pending",
+      default: "Pending",
+      enum: ["Pending", "Working", "Solved"],
       trim: true,
     },
     branchName: {
@@ -51,4 +52,3 @@ const complaintSchema = new Schema(
 );
 
 export const Complaint = model("complaint", complaintSchema);
-

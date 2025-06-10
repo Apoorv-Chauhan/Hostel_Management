@@ -4,7 +4,7 @@ const allowedBranches = [
   "IOB Men's Hostel",
   "Rameswaram Men's Hostel",
   "New Men's Hostel",
-  "Womens Hostel"
+  "Womens Hostel",
 ];
 
 const certificateSchema = new Schema(
@@ -19,7 +19,7 @@ const certificateSchema = new Schema(
       required: true,
       trim: true,
     },
-    branch: {
+    branchName: {
       type: String,
       required: true,
       enum: allowedBranches,

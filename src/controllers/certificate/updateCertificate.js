@@ -32,7 +32,11 @@ const updateCertificate = async (req, res) => {
       }
     }
 
-    const update = await Certificate.findByIdAndUpdate(id, { $set: updateData }, { new: true });
+    const update = await Certificate.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      { new: true }
+    );
 
     if (!update) {
       return res.status(400).json({
