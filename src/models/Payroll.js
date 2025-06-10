@@ -35,7 +35,7 @@ const payrollSchema = new Schema(
       type: Number,
       required: true,
     },
-      branchName: {
+    branchName: {
       type: String,
       required: true,
       enum: [
@@ -43,7 +43,7 @@ const payrollSchema = new Schema(
         "Rameswaram Men's Hostel",
         "New Men's Hostel",
         "Womens Hostel",
-        "Common"
+        "Common",
       ],
       trim: true,
     },
